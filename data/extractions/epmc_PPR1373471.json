@@ -1,0 +1,391 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 425215,
+   "sample_unit": "adult hospital admissions",
+   "models_evaluated": [
+    "XGBoost",
+    "random forest",
+    "Blockchain-Enabled Federated Ensemble (BFE-PW, BFE-Stack)",
+    "FedAvg",
+    "FedProx",
+    "median FedAvg",
+    "Multi-Krum FedAvg",
+    "federated logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R346",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Exclusion of poisoned or substituted models by contract-enforced peer attestation, compared with FedAvg",
+     "effect": "Gross label flipping: FedAvg lost 29% AUPRC while the contract excluded poisoned models in every seed. Substituted models were all detected. A targeted female-death flip passed the gate, lowering sensitivity in women from 32.8% to 27.5%.",
+     "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Calibration at one hospital before and after local intercept adjustment",
+     "effect": "Pooled calibration showed two-fold under-prediction at one hospital (observed-to-expected 2.13); a local intercept corrected it (0.93).",
+     "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93)."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Site-level calibration hidden by pooled calibration across hospitals",
+     "effect": "Pooled calibration hid two-fold under-prediction at one hospital with fewer laboratory tests (observed-to-expected ratio 2.13).",
+     "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93)."
+    }
+   ],
+   "unlisted_practices": [
+    "Blockchain smart-contract peer attestation gating admission of models in federated learning",
+    "Median-of-sites recalibration to resist poisoned recalibration",
+    "Cryptographic digest commitment to verify model integrity"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "not reported",
+   "sample_size": 425215,
+   "sample_unit": "adult admissions",
+   "models_evaluated": [
+    "BFE-PW",
+    "BFE-Stack",
+    "centralised XGBoost",
+    "local-only models",
+    "FedAvg",
+    "FedProx",
+    "median FedAvg",
+    "Multi-Krum FedAvg",
+    "federated logistic regression",
+    "XGBoost",
+    "random forest"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R346",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "poisoning effects on model safety",
+     "effect": "Targeted female-death flip passed, reducing sensitivity from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless median-of-sites recalibration was used (0.902).",
+     "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902)."
+    },
+    {
+     "rec_id": "R538",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "substituted model detection",
+     "effect": "Under gross label flipping, poisoned models were excluded in every seed; all substituted models were detected, and collusion blocked release.",
+     "quote": "Under gross label flipping, FedAvg lost 29% of its AUPRC while the contract excluded the poisoned models in every seed (Multi-Krum FedAvg was equally protected); all substituted models were detected, and collusion blocked release."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "local intercept recalibration",
+     "effect": "Pooled calibration hid under-prediction at one hospital (observed-to-expected 2.13); local intercept corrected it to 0.93.",
+     "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93)."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "site-specific calibration variation",
+     "effect": "One hospital had observed-to-expected ratio 2.13 under pooled calibration, indicating two-fold under-prediction.",
+     "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93)."
+    },
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "female-death sensitivity under attack",
+     "effect": "Targeted flip passed; sensitivity for deaths in women decreased from 32.8% to 27.5%.",
+     "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902)."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "BFE versus alternative models",
+     "effect": "Large hospitals: BFE-PW AUROC 0.902 and BFE-Stack 0.907, below local-only 0.910 and central XGBoost 0.915; with 5% data, BFE-PW 0.866 vs local 0.844.",
+     "quote": "With large hospitals, BFE-PW matched FedAvg in AUROC (0.902) and BFE-Stack matched FedProx (0.907 and 0.906), below local-only (0.910) and centralised XGBoost (0.915), with lower AUPRC; with 5% of the data, BFE-PW exceeded local models (0.866 against 0.844)."
+    }
+   ],
+   "unlisted_practices": [
+    "Smart-contract admission of federated models using digest-bound peer AUROC attestations",
+    "Measuring blockchain gas and transaction overhead for AI governance",
+    "Collusion blocking by smart-contract release rules"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 425215,
+   "sample_unit": "admissions",
+   "models_evaluated": [
+    "XGBoost",
+    "Random Forest",
+    "BFE-PW",
+    "BFE-Stack",
+    "FedAvg",
+    "FedProx",
+    "Multi-Krum FedAvg",
+    "Federated Logistic Regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Hospital-level calibration under data heterogeneity",
+     "effect": "Pooled calibration hid two-fold under-prediction (observed-to-expected ratio 2.13) at one hospital, which a local intercept corrected to 0.93.",
+     "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93)."
+    },
+    {
+     "rec_id": "R346",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Exclusion of poisoned and substituted models in federated learning",
+     "effect": "Contract-enforced peer attestation excluded gross poisoning (preventing 29% AUPRC loss in FedAvg) and substitutions, but missed targeted flips that reduced female mortality sensitivity from 32.8% to 27.5%.",
+     "quote": "Contract-enforced peer attestation gave auditable, automatic exclusion of grossly poisoned and substituted models at a small accuracy cost, but did not detect attacks that preserve validation discrimination."
+    }
+   ],
+   "unlisted_practices": [
+    "Smart contract-enforced peer validation for admitting federated learning models",
+    "Median-of-sites robust federated recalibration against poisoned recalibration"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "adult hospital admissions",
+ "sample_size": 425215,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "BFE-PW",
+  "BFE-Stack",
+  "Blockchain-Enabled Federated Ensemble (BFE-PW, BFE-Stack)",
+  "FedAvg",
+  "FedProx",
+  "Federated Logistic Regression",
+  "Multi-Krum FedAvg",
+  "Random Forest",
+  "XGBoost",
+  "centralised XGBoost",
+  "federated logistic regression",
+  "local-only models",
+  "median FedAvg",
+  "random forest"
+ ],
+ "links": [
+  {
+   "rec_id": "R346",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Exclusion of poisoned or substituted models by contract-enforced peer attestation, compared with FedAvg",
+   "effect": "Gross label flipping: FedAvg lost 29% AUPRC while the contract excluded poisoned models in every seed. Substituted models were all detected. A targeted female-death flip passed the gate, lowering sensitivity in women from 32.8% to 27.5%.",
+   "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902).",
+   "linked_by": [
+    "claude",
+    "gemini"
+   ]
+  },
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Calibration at one hospital before and after local intercept adjustment",
+   "effect": "Pooled calibration showed two-fold under-prediction at one hospital (observed-to-expected 2.13); a local intercept corrected it (0.93).",
+   "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R131",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Site-level calibration hidden by pooled calibration across hospitals",
+   "effect": "Pooled calibration hid two-fold under-prediction at one hospital with fewer laboratory tests (observed-to-expected ratio 2.13).",
+   "quote": "Pooled calibration hid two-fold under-prediction at one hospital (observed-to-expected ratio 2.13), which a local intercept corrected (0.93).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R346",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "poisoning effects on model safety",
+   "effect": "Targeted female-death flip passed, reducing sensitivity from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless median-of-sites recalibration was used (0.902).",
+   "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R311",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "female-death sensitivity under attack",
+   "effect": "Targeted flip passed; sensitivity for deaths in women decreased from 32.8% to 27.5%.",
+   "quote": "A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%; poisoned recalibration inverted BFE-PW (AUROC 0.098) unless a median-of-sites recalibration was used (0.902).",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R538",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Blockchain smart-contract peer attestation gating admission of models in federated learning",
+  "Collusion blocking by smart-contract release rules",
+  "Cryptographic digest commitment to verify model integrity",
+  "Measuring blockchain gas and transaction overhead for AI governance",
+  "Median-of-sites recalibration to resist poisoned recalibration",
+  "Median-of-sites robust federated recalibration against poisoned recalibration",
+  "Smart contract-enforced peer validation for admitting federated learning models",
+  "Smart-contract admission of federated models using digest-bound peer AUROC attestations"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1373471",
+ "screen": {
+  "id": "epmc:PPR1373471",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "blockchain-enforced peer attestation and local recalibration",
+  "user": "none",
+  "reason": "The study directly evaluates deployment governance safeguards (smart-contract-enforced peer attestation for federated learning model admittance, and local recalibration) against adversarial attacks and dataset shifts in a simulated multi-hospital setting.",
+  "jev": {
+   "id": "epmc:PPR1373471",
+   "empirical": 0.84,
+   "tests_practice": 0.81,
+   "real_deployment": 0.02
+  }
+ },
+ "oa_retried": false
+}

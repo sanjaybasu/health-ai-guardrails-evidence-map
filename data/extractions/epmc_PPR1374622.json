@@ -1,0 +1,94 @@
+{
+ "route": "single",
+ "fulltext": false,
+ "models": {
+  "claude": "claude-sonnet-5-5"
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "technology": [
+  "imaging_diagnostic"
+ ],
+ "country": "not reported",
+ "sample_size": 5136,
+ "sample_unit": "images (168 cases); plus 80 videos for case-level classification",
+ "models_evaluated": [
+  "YOLO26x",
+  "RF-DETR-L",
+  "RT-DETRv2 (R50vd)",
+  "Faster R-CNN V2"
+ ],
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [],
+ "links": [
+  {
+   "rec_id": "R135",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "outcome": "Whether static-image detection performance translates to video-based case classification and alert behavior",
+   "effect": "Image F1 was similar (0.755-0.808), but video specificity varied from 0.0% to 90.0%, and median false-positive alerts in negative videos ranged from 0.0 to 12.5 events/min.",
+   "quote": "These findings demonstrate that static-image detection performance does not adequately characterize video-based classification and alert behavior, highlighting the need for application-specific, multidimensional evaluation before clinical implementation.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "outcome": "Head-to-head comparison of four candidate detection models on the same image and video datasets",
+   "effect": "Image F1-scores were 0.795, 0.755, 0.808, 0.767 with no clear pairwise differences. Video specificity differed greatly (32.5%, 22.5%, 0.0%, 90.0%), so the comparison revealed differences image metrics hid.",
+   "quote": "At validation-derived F1-optimized thresholds, image-based F1-scores were 0.795, 0.755, 0.808, and 0.767, respectively, with no pairwise F1-score differences clearly established by bootstrap confidence intervals.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  }
+ ],
+ "unlisted_practices": [],
+ "agreement": null,
+ "contested_links": [],
+ "id": "epmc:PPR1374622",
+ "screen": {
+  "id": "epmc:PPR1374622",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "imaging_diagnostic"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": false,
+  "practice": "",
+  "user": "none",
+  "reason": "Empirical comparison of four deep learning object detectors for cytology across static images and microscopic video streams, evaluating alert frequency and temporal consistency rules (e.g., persistent detection across consecutive frames) relevant to deployment feasibility.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "multidimensional video-based validation vs static benchmark"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "epmc:PPR1374622",
+   "empirical": 0.97,
+   "tests_practice": 0.36,
+   "real_deployment": 0.07
+  }
+ },
+ "oa_retried": false
+}

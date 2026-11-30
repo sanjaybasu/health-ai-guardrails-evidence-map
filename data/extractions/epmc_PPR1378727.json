@@ -1,0 +1,304 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 1307,
+   "sample_unit": "validation participants (adults with diabetes)",
+   "models_evaluated": [
+    "Diabot (Llama 3.1 8B fine-tuned on diabetes guidelines)",
+    "Llama 3.1 8B base",
+    "Cox",
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "LLM mortality discrimination compared with Cox, logistic regression and XGBoost on same data",
+     "effect": "Cox AUC 0.787 versus zero-shot Diabot 0.755 and base Llama 0.721; adding Diabot's score to Cox did not improve discrimination (AUC change +0.001).",
+     "quote": "Conclusions  Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "LLM mortality risk calibration (expected/observed ratio)",
+     "effect": "Both LLMs over-predicted mortality (expected/observed 1.20 and 1.43) and produced few distinct risk values; recalibration corrected slope to 1.01.",
+     "quote": "Both LLMs over-predicted mortality (expected/observed 1.20 and 1.43) and produced few distinct risk values."
+    },
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Output format validity and run-to-run stability under seven prompting conditions",
+     "effect": "Zero-shot Diabot gave 98.6% valid outputs versus 76.7% for base Llama; Diabot outperformed base Llama with few-shot and stepwise prompts (AUC difference 0.03).",
+     "quote": "Zero-shot Diabot achieved 0.755 (0.720 to 0.790) with 98.6% valid outputs, versus 0.721 (0.679 to 0.759) and 76.7% for base Llama."
+    }
+   ],
+   "unlisted_practices": [
+    "Domain-specific fine-tuning of LLM on guidelines to improve output reliability and discrimination",
+    "Recalibration of LLM risk estimates in a development set before clinical use"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 6242,
+   "sample_unit": "adults with diabetes",
+   "models_evaluated": [
+    "Diabot",
+    "Llama 3.1 8B",
+    "Cox model",
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "calibration of mortality risk estimates",
+     "effect": "Both LLMs over-predicted mortality: expected/observed 1.20 and 1.43; recalibration corrected calibration, slope 1.01.",
+     "quote": "Both LLMs over-predicted mortality (expected/observed 1.20 and 1.43) and produced few distinct risk values."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "LLM discrimination versus Cox model",
+     "effect": "Cox AUC 0.787 (95% CI 0.752 to 0.820); zero-shot Diabot 0.755 (0.720 to 0.790); base Llama 0.721 (0.679 to 0.759).",
+     "quote": "Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data."
+    }
+   ],
+   "unlisted_practices": [
+    "Diabetes-specific fine-tuning of an LLM for mortality prediction",
+    "Testing zero-shot, few-shot, and stepwise prompting conditions for mortality prediction",
+    "Development-set recalibration of LLM mortality risk estimates"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 1307,
+   "sample_unit": "participants",
+   "models_evaluated": [
+    "Diabot",
+    "Llama 3.1 8B",
+    "Cox proportional hazards",
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Mortality prediction discrimination of LLMs compared with simpler Cox model",
+     "effect": "Cox model achieved AUC 0.787 (95% CI 0.752 to 0.820) versus zero-shot Diabot 0.755 (0.720 to 0.790) and base Llama 0.721 (0.679 to 0.759); adding Diabot to Cox changed AUC by +0.001.",
+     "quote": "Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "validation participants (adults with diabetes)",
+ "sample_size": 1307,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "generative_llm",
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "Cox",
+  "Cox model",
+  "Cox proportional hazards",
+  "Diabot",
+  "Diabot (Llama 3.1 8B fine-tuned on diabetes guidelines)",
+  "Llama 3.1 8B",
+  "Llama 3.1 8B base",
+  "XGBoost",
+  "logistic regression"
+ ],
+ "links": [
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "LLM mortality risk calibration (expected/observed ratio)",
+   "effect": "Both LLMs over-predicted mortality (expected/observed 1.20 and 1.43) and produced few distinct risk values; recalibration corrected slope to 1.01.",
+   "quote": "Both LLMs over-predicted mortality (expected/observed 1.20 and 1.43) and produced few distinct risk values.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "LLM discrimination versus Cox model",
+   "effect": "Cox AUC 0.787 (95% CI 0.752 to 0.820); zero-shot Diabot 0.755 (0.720 to 0.790); base Llama 0.721 (0.679 to 0.759).",
+   "quote": "Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data.",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "LLM mortality discrimination compared with Cox, logistic regression and XGBoost on same data",
+   "effect": "Cox AUC 0.787 versus zero-shot Diabot 0.755 and base Llama 0.721; adding Diabot's score to Cox did not improve discrimination (AUC change +0.001).",
+   "quote": "Conclusions  Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Development-set recalibration of LLM mortality risk estimates",
+  "Diabetes-specific fine-tuning of an LLM for mortality prediction",
+  "Domain-specific fine-tuning of LLM on guidelines to improve output reliability and discrimination",
+  "Recalibration of LLM risk estimates in a development set before clinical use",
+  "Testing zero-shot, few-shot, and stepwise prompting conditions for mortality prediction"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1378727",
+ "screen": {
+  "id": "epmc:PPR1378727",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm",
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "recalibration before clinical use",
+  "user": "none",
+  "reason": "The study evaluates domain-specific fine-tuning and prompting of LLMs for mortality prediction versus traditional risk models, and specifically tests and demonstrates the impact of post-hoc recalibration to correct model over-prediction.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "benchmark_only",
+   "tests_practice": true,
+   "practice": "model recalibration"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "epmc:PPR1378727",
+   "empirical": 0.97,
+   "tests_practice": 0.72,
+   "real_deployment": 0.04
+  }
+ },
+ "oa_retried": false
+}

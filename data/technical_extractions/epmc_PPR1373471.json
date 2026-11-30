@@ -1,0 +1,54 @@
+{
+ "id": "epmc:PPR1373471",
+ "families": [
+  "privacy_security_engineering",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T208",
+   "comparator_used": "FedAvg and other federated aggregation without contract-based model screening (Multi-Krum FedAvg and median FedAvg were also compared)",
+   "finding": "favours_control",
+   "outcome": "Protection against poisoned or substituted models (AUPRC under gross label flipping, detection of substituted models)",
+   "effect": "FedAvg lost 29% of its AUPRC under gross label flipping while the contract excluded the poisoned models in every seed; all substituted models were detected; Multi-Krum FedAvg was equally protected. A targeted flip of female deaths passed the gate and lowered sensitivity for deaths in women from 32.8% to 27.5%.",
+   "tradeoff": "Small accuracy cost; one aggregation used 37 transactions and 3.3 million gas, rising roughly quadratically with consortium size; attacks that preserve validation discrimination were not detected (targeted flipping, poisoned recalibration).",
+   "quote": "Under gross label flipping, FedAvg lost 29% of its AUPRC while the contract excluded the poisoned models in every seed (Multi-Krum FedAvg was equally protected); all substituted models were detected, and collusion blocked release.",
+   "finding_agreement": 0.67,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T035",
+   "comparator_used": "Local-only models (and centralised XGBoost) as single-model baselines",
+   "finding": "mixed",
+   "outcome": "AUROC and AUPRC of the pooled ensemble (BFE-PW, BFE-Stack) versus single models",
+   "effect": "With large hospitals BFE-PW 0.902 and BFE-Stack 0.907, below local-only (0.910) and centralised XGBoost (0.915); with 5% of the data BFE-PW exceeded local models (0.866 against 0.844).",
+   "tradeoff": "Lower AUPRC than comparators with large hospitals; small accuracy cost overall.",
+   "quote": "With large hospitals, BFE-PW matched FedAvg in AUROC (0.902) and BFE-Stack matched FedProx (0.907 and 0.906), below local-only (0.910) and centralised XGBoost (0.915), with lower AUPRC; with 5% of the data, BFE-PW exceeded local models (0.866 against 0.844).",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T209",
+   "comparator_used": "Centralised XGBoost trained on pooled data",
+   "finding": "favours_comparator",
+   "outcome": "AUROC of the federated ensemble versus centralised training",
+   "effect": "BFE-PW 0.902 and BFE-Stack 0.907 versus centralised XGBoost 0.915, with lower AUPRC.",
+   "tradeoff": "",
+   "quote": "With large hospitals, BFE-PW matched FedAvg in AUROC (0.902) and BFE-Stack matched FedProx (0.907 and 0.906), below local-only (0.910) and centralised XGBoost (0.915), with lower AUPRC; with 5% of the data, BFE-PW exceeded local models (0.866 against 0.844).",
+   "finding_agreement": 0.5,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "blockchain-enforced peer attestation and local recalibration"
+}

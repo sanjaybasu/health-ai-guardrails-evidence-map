@@ -1,0 +1,88 @@
+{
+ "route": "single",
+ "fulltext": false,
+ "models": {
+  "claude": "claude-sonnet-5-5"
+ },
+ "design": "automated_benchmark",
+ "setting": "benchmark_only",
+ "user": "clinician_or_staff",
+ "technology": [
+  "generative_llm",
+  "agentic"
+ ],
+ "country": "not reported",
+ "sample_size": 200,
+ "sample_unit": "questions",
+ "models_evaluated": [],
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "links": [
+  {
+   "rec_id": "R482",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "outcome": "Accuracy and high-risk error across closed-book, clean-evidence, standard/agentic RAG, and max-context conditions",
+   "effect": "Clean clinician-written evidence raised mean accuracy 73.5% to 94.1% and cut high-risk error 12.0% to 2.6%. Standard and agentic RAG, max-context, and inference-time compute improved selected metrics but did not reproduce this safety profile.",
+   "quote": "Clean clinician-written evidence, used as an upper-bound, produced the strongest joint gain, raising mean accuracy from 73.5% to 94.1% and reducing high-risk error from 12.0% to 2.6% and dangerous overconfidence from 8.0% to 1.6%.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  },
+  {
+   "rec_id": "R488",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "outcome": "Rate of dangerous overconfidence in LLM answers across deployment conditions",
+   "effect": "Dangerous overconfidence was 8.0% in the baseline condition and fell to 1.6% with clean evidence; other deployment conditions did not reproduce this safety profile.",
+   "quote": "Clean clinician-written evidence, used as an upper-bound, produced the strongest joint gain, raising mean accuracy from 73.5% to 94.1% and reducing high-risk error from 12.0% to 2.6% and dangerous overconfidence from 8.0% to 1.6%.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  }
+ ],
+ "unlisted_practices": [
+  "Evaluating LLM safety metrics (high-risk error, unsafe answer, evidence contradiction) separately from accuracy across deployment conditions",
+  "Scaling model size, context length, or inference-time compute as a safety strategy"
+ ],
+ "agreement": null,
+ "contested_links": [],
+ "id": "pmid:43104005",
+ "screen": {
+  "id": "pmid:43104005",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm",
+   "agentic"
+  ],
+  "setting": "benchmark_only",
+  "tests_practice": true,
+  "practice": "retrieval grounding and deployment conditions (RAG, agentic RAG, evidence grounding)",
+  "user": "none",
+  "reason": "Empirically evaluates 34 LLMs on a clinical benchmark (RadSaFE-200) specifically testing safety and error divergence across deployment configurations/practices including standard RAG, agentic RAG, and clean evidence grounding.",
+  "jev": {
+   "id": "pmid:43104005",
+   "empirical": 0.97,
+   "tests_practice": 0.89,
+   "real_deployment": 0.04
+  }
+ },
+ "oa_retried": false
+}
