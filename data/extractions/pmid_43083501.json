@@ -1,0 +1,432 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "cross_sectional_or_descriptive",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "United States",
+   "sample_size": 480,
+   "sample_unit": "note-problem items (60 MIMIC-IV discharge summaries x 8 problems; plus 522 rewrites)",
+   "models_evaluated": [
+    "Llama 3.3 70B (4-bit)",
+    "Qwen2.5 72B (4-bit)",
+    "gpt-oss 120B (post hoc)"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Judgment changes under meaning-preserving note rewrites versus rerun noise floor",
+     "effect": "Punctuation-only rewrite flipped 2.9% and 4.4% of judgments; all rewrite types 1.6-7.2%; identical rerun 0.8%. Every dimension exceeded noise floor.",
+     "quote": "Every rewrite dimension changed judgments more often than the noise floor ( Figure 3 A; Table 4 )."
+    },
+    {
+     "rec_id": "R162",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Whether reviewing positive LLM judgments catches model errors",
+     "effect": "Reviewing every positive judgment caught 65 of 70 Llama errors (92.9%) and 41 of 49 Qwen errors (83.7%), but only 9 of 23 (39.1%) for gpt-oss, whose errors were false negatives.",
+     "quote": "For gpt-oss, whose errors were mainly false negatives, the same strategy caught only 9 of 23 errors (39.1%)."
+    },
+    {
+     "rec_id": "R174",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Whether stability or instability flags help detect incorrect LLM outputs for reviewers",
+     "effect": "Unstable judgments were 4.4 and 7.6 times as likely wrong, but 43-53% of wrong judgments were stable; instability flag recall 47% and 57% at 10-11% false-alarm rate.",
+     "quote": "Used as an error flag, instability had a recall of 47% and 57% at a false-alarm rate of 11% and 10%"
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "LLM accuracy and PPV against nurse reference standard",
+     "effect": "Sensitivity 0.97 and 0.93, but PPV 0.66 and 0.76; kappa with annotations lower than between nurses (delta kappa -0.29 and -0.21).",
+     "quote": "Both pre-specified models agreed with the annotations less than the annotations agreed with each other"
+    },
+    {
+     "rec_id": "R093",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Reference standard robustness using independent annotators and adjudication",
+     "effect": "Two nurse annotations kappa 0.93; independent second adjudicator agreed with 14 of 16 rulings; main conclusions unchanged under alternative references.",
+     "quote": "The independent adjudicator agreed with the final rulings on 14 of the 16 items, and her reference has 151 positive items instead of 153."
+    },
+    {
+     "rec_id": "R368",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Characteristic LLM failure modes: false-positive judgments violating stated exclusions",
+     "effect": "False positives outnumbered false negatives 75 to 5 for Llama and 46 to 11 for Qwen; auditing nurse upheld reference on 98 of 121 false positives.",
+     "quote": "False positives outnumbered false negatives 75 to 5 for Llama and 46 to 11 for Qwen."
+    },
+    {
+     "rec_id": "R095",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Prespecified hypotheses and decision rules with timestamps before model run",
+     "effect": "Prespecified H1 rejected for both models and H2 supported, while H3a inconclusive; unregistered plan, with post hoc analyses labeled.",
+     "quote": "A written plan fixed the three research questions, four hypotheses with decision rules, the statistical methods and six sensitivity analyses before the model run."
+    },
+    {
+     "rec_id": "R175",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Alert burden and automation bias risk from review flags",
+     "effect": "Flags send 15-27 of every 100 judgments for review, many correct; authors note stable label could be read as verified, but not measured.",
+     "quote": "Repeated alerts reduce the attention paid to each alert [ 57 ], and a flag that sends 15\u201327 of every 100 judgments for review, many of them correct, would add to this load."
+    }
+   ],
+   "unlisted_practices": [
+    "Rewriting-based instability checks as a signal for directing human review of LLM outputs",
+    "Multi-model disagreement and prompt-variant ensembles as error flags",
+    "Measuring noise floor of repeated identical inference runs"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "United States",
+   "sample_size": 480,
+   "sample_unit": "note\u2013problem items from 60 discharge summaries",
+   "models_evaluated": [
+    "Llama 3.3 70B",
+    "Qwen2.5 72B",
+    "gpt-oss 120B"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Positive predictive value of LLM documentation judgments",
+     "effect": "PPV was 0.66 and 0.76; NPV was 0.98 and 0.96.",
+     "quote": "Negative predictive values were high (0.98 and 0.96) and positive predictive values were low (0.66 and 0.76): two of every three positive judgments by Llama were correct, and three of every four by Qwen."
+    },
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Label instability under punctuation-only rewrites",
+     "effect": "Punctuation-only rewrites flipped 2.9% and 4.4%; identical-input rerun changed 0.8%.",
+     "quote": "On the punctuation rewrite, which left every word and every single line break in place, the two models flipped on 2.9% and 4.4% of items, and in every flip the sentence quoted as evidence was present in both versions."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "AI versus nurse-annotation agreement",
+     "effect": "\u0394\u03ba was \u22120.29 (\u22120.36 to \u22120.22) and \u22120.21 (\u22120.27 to \u22120.15).",
+     "quote": "The pre-specified estimand \u0394\u03ba was \u22120.29 (\u22120.36 to \u22120.22) for Llama and \u22120.21 (\u22120.27 to \u22120.15) for Qwen."
+    },
+    {
+     "rec_id": "R499",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Prompt-variant label inconsistency",
+     "effect": "Prompt variants changed 6\u201311% of labels versus 0.8% noise floor; no prompt reached nurse-annotation agreement.",
+     "quote": "Each variant changed 6\u201311% of a model\u2019s labels, compared with a noise floor of 0.8%, and under no prompt did either model reach the level of agreement between the annotations ( Supplementary Table S11 )."
+    },
+    {
+     "rec_id": "R480",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Targeted review of AI judgments",
+     "effect": "Positive plus unstable-negative review caught 70/70 Llama, 47/49 Qwen, and 16/23 gpt-oss errors.",
+     "quote": "Reviewing every positive judgment together with the negative judgments that changed under rewriting caught all 70 of Llama\u2019s errors and 47 of Qwen\u2019s 49, while requiring 54 and 47 of every 100 judgments to be read (16 of 23 errors for gpt-oss)."
+    }
+   ],
+   "unlisted_practices": [
+    "Using stability across meaning-preserving rewrites as an automated error flag",
+    "Using prompt variants or multiple models to triage AI judgments for human review",
+    "Reviewing all positive LLM documentation judgments as a triage strategy"
+   ]
+  },
+  "gemini": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "United States",
+   "sample_size": 60,
+   "sample_unit": "discharge summaries",
+   "models_evaluated": [
+    "Llama 3.3 70B",
+    "Qwen2.5 72B",
+    "gpt-oss 120B"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "model judgment changes under text rewrites and reruns",
+     "effect": "Punctuation rewrites changed 2.9% and 4.4% of judgments, all rewrite types changed 1.6% to 7.2%, and rerunning identical input changed 0.8%.",
+     "quote": "Replacing commas with semicolons changed 2.9% and 4.4% of judgments (all rewrite types, 1.6-7.2%; rerunning identical input, 0.8%)."
+    }
+   ],
+   "unlisted_practices": [
+    "Using output stability across meaning-preserving text rewrites as an automated check to verify correctness or triage cases for human review"
+   ]
+  }
+ },
+ "design": "cross_sectional_or_descriptive",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "note-problem items (60 MIMIC-IV discharge summaries x 8 problems; plus 522 rewrites)",
+ "sample_size": 480,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "Llama 3.3 70B",
+  "Llama 3.3 70B (4-bit)",
+  "Qwen2.5 72B",
+  "Qwen2.5 72B (4-bit)",
+  "gpt-oss 120B",
+  "gpt-oss 120B (post hoc)"
+ ],
+ "links": [
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Judgment changes under meaning-preserving note rewrites versus rerun noise floor",
+   "effect": "Punctuation-only rewrite flipped 2.9% and 4.4% of judgments; all rewrite types 1.6-7.2%; identical rerun 0.8%. Every dimension exceeded noise floor.",
+   "quote": "Every rewrite dimension changed judgments more often than the noise floor ( Figure 3 A; Table 4 ).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "LLM accuracy and PPV against nurse reference standard",
+   "effect": "Sensitivity 0.97 and 0.93, but PPV 0.66 and 0.76; kappa with annotations lower than between nurses (delta kappa -0.29 and -0.21).",
+   "quote": "Both pre-specified models agreed with the annotations less than the annotations agreed with each other",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R368",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Characteristic LLM failure modes: false-positive judgments violating stated exclusions",
+   "effect": "False positives outnumbered false negatives 75 to 5 for Llama and 46 to 11 for Qwen; auditing nurse upheld reference on 98 of 121 false positives.",
+   "quote": "False positives outnumbered false negatives 75 to 5 for Llama and 46 to 11 for Qwen.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "AI versus nurse-annotation agreement",
+   "effect": "\u0394\u03ba was \u22120.29 (\u22120.36 to \u22120.22) and \u22120.21 (\u22120.27 to \u22120.15).",
+   "quote": "The pre-specified estimand \u0394\u03ba was \u22120.29 (\u22120.36 to \u22120.22) for Llama and \u22120.21 (\u22120.27 to \u22120.15) for Qwen.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R499",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Prompt-variant label inconsistency",
+   "effect": "Prompt variants changed 6\u201311% of labels versus 0.8% noise floor; no prompt reached nurse-annotation agreement.",
+   "quote": "Each variant changed 6\u201311% of a model\u2019s labels, compared with a noise floor of 0.8%, and under no prompt did either model reach the level of agreement between the annotations ( Supplementary Table S11 ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R480",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 0.5,
+   "outcome": "Targeted review of AI judgments",
+   "effect": "Positive plus unstable-negative review caught 70/70 Llama, 47/49 Qwen, and 16/23 gpt-oss errors.",
+   "quote": "Reviewing every positive judgment together with the negative judgments that changed under rewriting caught all 70 of Llama\u2019s errors and 47 of Qwen\u2019s 49, while requiring 54 and 47 of every 100 judgments to be read (16 of 23 errors for gpt-oss).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R162",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R174",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R093",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R095",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R175",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.33,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Measuring noise floor of repeated identical inference runs",
+  "Multi-model disagreement and prompt-variant ensembles as error flags",
+  "Reviewing all positive LLM documentation judgments as a triage strategy",
+  "Rewriting-based instability checks as a signal for directing human review of LLM outputs",
+  "Using output stability across meaning-preserving text rewrites as an automated check to verify correctness or triage cases for human review",
+  "Using prompt variants or multiple models to triage AI judgments for human review",
+  "Using stability across meaning-preserving rewrites as an automated error flag"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43083501",
+ "screen": {
+  "id": "pmid:43083501",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "clinician (nurse) review of LLM judgments, and rewording-stability checks as an error signal",
+  "user": "none",
+  "reason": "Evaluates whether response stability across textual perturbations/rewrites serves as a reliable reliability check/guardrail for LLM extraction of clinical symptoms, and tests clinician review strategies.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "perturbation stability checks and clinician review"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43083501",
+   "empirical": 0.97,
+   "tests_practice": 0.67,
+   "real_deployment": 0.06
+  }
+ },
+ "oa_retried": false
+}

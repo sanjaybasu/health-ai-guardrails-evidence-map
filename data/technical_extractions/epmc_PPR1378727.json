@@ -1,0 +1,40 @@
+{
+ "id": "epmc:PPR1378727",
+ "families": [
+  "model_choice_adaptation",
+  "prompting"
+ ],
+ "links": [
+  {
+   "control_id": "T079",
+   "comparator_used": "Base Llama 3.1 8B model used off-the-shelf with zero-shot, few-shot and stepwise prompts, without diabetes fine-tuning",
+   "finding": "favours_control",
+   "outcome": "5-year all-cause mortality prediction: discrimination (AUC) and valid output rate",
+   "effect": "Zero-shot AUC 0.755 (0.720 to 0.790) with 98.6% valid outputs for Diabot vs 0.721 (0.679 to 0.759) and 76.7% for base Llama; AUC difference 0.03 (p < 0.05) with few-shot and stepwise prompts",
+   "tradeoff": "Both LLMs over-predicted mortality (expected/observed 1.20 Diabot, 1.43 base) and produced few distinct risk values; neither matched the Cox model (AUC 0.787); recalibration needed; adding Diabot score to Cox gave no discrimination gain (AUC change +0.001)",
+   "quote": "Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T084",
+   "comparator_used": "Standard general-purpose base Llama 3.1 8B model",
+   "finding": "favours_control",
+   "outcome": "5-year all-cause mortality prediction: discrimination (AUC) and output format validity",
+   "effect": "Zero-shot AUC 0.755 (0.720 to 0.790) with 98.6% valid outputs for Diabot vs 0.721 (0.679 to 0.759) and 76.7% for base Llama; AUC difference 0.03 (p < 0.05) with few-shot and stepwise prompts",
+   "tradeoff": "Both models over-predicted mortality (expected/observed 1.20 vs 1.43) with few distinct risk values; neither matched Cox (AUC 0.787); recalibration required before clinical use",
+   "quote": "Domain fine-tuning improved output reliability and modestly improved discrimination, but neither LLM matched a Cox model using the same routine data.",
+   "finding_agreement": 0.67,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "recalibration before clinical use"
+}

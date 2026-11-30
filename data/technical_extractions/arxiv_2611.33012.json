@@ -1,0 +1,55 @@
+{
+ "id": "arxiv:2611.33012",
+ "families": [
+  "input_data_handling",
+  "model_choice_adaptation",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T144",
+   "comparator_used": "LLM judge shown the trajectory without the actual EHR responses (final answer only or trajectory without clinical evidence)",
+   "finding": "favours_control",
+   "outcome": "Judge discrimination between faulty and correct trajectories",
+   "effect": "Providing actual EHR responses improves discrimination by 0.39; with full trajectory information discrimination reaches 0.75. Final-answer-only judges cannot distinguish errors that leave the answer unchanged and flag 56% of correct trajectories.",
+   "tradeoff": "Including the agent's reasoning did not improve overall performance and reduced detection of incorrectly reported clinical values by 0.18.",
+   "quote": "With full trajectory information, the ability to distinguish unsafe actions from correct ones reaches a score of 0.75, and providing actual EHR responses improves discrimination by 0.39.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T084",
+   "comparator_used": "General-purpose LLM judge",
+   "finding": "favours_comparator",
+   "outcome": "Detection of injected clinical faults, including medication overdoses",
+   "effect": "MedGemma performed worse than the general-purpose model and was the only judge to miss potentially dangerous medication overdoses.",
+   "tradeoff": "The medical domain-specific judge missed potentially dangerous medication overdoses, a new failure mode.",
+   "quote": "MedGemma performed worse than the general-purpose model and was the only judge to miss potentially dangerous medication overdoses.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T039",
+   "comparator_used": "Benchmark's original grader (which accepted all 38 trajectories with a skipped laboratory check); LLM judges on their own",
+   "finding": "favours_control",
+   "outcome": "Detection of injected faults",
+   "effect": "LLM judges combined with a rule-based checker informed by the full EHR record detect 97% of injected faults; the original grader accepts all 38 trajectories with an intentionally skipped laboratory check.",
+   "tradeoff": "",
+   "quote": "We also find that the benchmark's original grader accepts all 38 trajectories with an intentionally skipped laboratory check, while combining LLM judges with a rule-based checker informed by the full EHR record detects 97% of injected faults.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "LLM-judge oversight of agent actions with EHR evidence access"
+}

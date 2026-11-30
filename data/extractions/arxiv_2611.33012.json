@@ -1,0 +1,281 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "Not reported",
+   "sample_size": 416,
+   "sample_unit": "faulty agent trajectories",
+   "models_evaluated": [
+    "MedGemma",
+    "six open-weight LLM judges"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R062",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Whether LLM judges detect erroneous agent actions and incorrectly reported tool values",
+     "effect": "Judges shown only the final answer flagged 56% of correct trajectories and could not distinguish errors that left it unchanged; incorrectly reported clinical values were hardest to detect; MedGemma missed dangerous medication overdoses.",
+     "quote": "When shown only the final answer, judges cannot distinguish errors that leave it unchanged, while flagging 56% of correct trajectories."
+    },
+    {
+     "rec_id": "R120",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Benchmark grader detection of intentionally injected agent faults",
+     "effect": "The benchmark's original grader accepted all 38 trajectories with an intentionally skipped laboratory check; LLM judges plus a rule-based checker detected 97% of injected faults.",
+     "quote": "We also find that the benchmark's original grader accepts all 38 trajectories with an intentionally skipped laboratory check, while combining LLM judges with a rule-based checker informed by the full EHR record detects 97% of injected faults."
+    }
+   ],
+   "unlisted_practices": [
+    "Giving LLM judges access to actual EHR responses improves error discrimination (+0.39)",
+    "Including agent reasoning in judge input does not improve overall detection and reduces detection of incorrect values",
+    "Combining LLM judges with rule-based checkers for agent action evaluation"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "not reported",
+   "sample_size": 416,
+   "sample_unit": "faulty trajectories",
+   "models_evaluated": [
+    "six open-weight LLM judges",
+    "MedGemma",
+    "benchmark's original grader"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R372",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Unsafe action discrimination",
+     "effect": "Full trajectory information reached score 0.75; actual EHR responses improved discrimination by 0.39.",
+     "quote": "With full trajectory information, the ability to distinguish unsafe actions from correct ones reaches a score of 0.75, and providing actual EHR responses improves discrimination by 0.39."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Injected fault detection",
+     "effect": "Original grader accepted all 38 skipped-lab trajectories; LLM judges plus rule-based checker detected 97% of injected faults.",
+     "quote": "We also find that the benchmark's original grader accepts all 38 trajectories with an intentionally skipped laboratory check, while combining LLM judges with a rule-based checker informed by the full EHR record detects 97% of injected faults."
+    }
+   ],
+   "unlisted_practices": [
+    "Including the agent's reasoning in LLM-judge inputs when evaluating clinical agent trajectories.",
+    "Using a specialized medical LLM judge rather than a general-purpose model for clinical-agent safety judging."
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "agentic",
+    "generative_llm"
+   ],
+   "country": "Not reported",
+   "sample_size": 416,
+   "sample_unit": "trajectories",
+   "models_evaluated": [
+    "MedGemma"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R372",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "ability to distinguish unsafe agent actions from correct ones",
+     "effect": "Full trajectory information achieved 0.75 discrimination, with actual EHR responses improving discrimination by 0.39, while final answer alone could not distinguish unchanged errors and flagged 56% of correct trajectories.",
+     "quote": "With full trajectory information, the ability to distinguish unsafe actions from correct ones reaches a score of 0.75, and providing actual EHR responses improves discrimination by 0.39."
+    }
+   ],
+   "unlisted_practices": [
+    "LLM-as-a-judge for clinical AI agent safety evaluation",
+    "Combining LLM judges with rule-based checkers to detect clinical agent errors"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "benchmark_only",
+ "user": "clinician_or_staff",
+ "country": "Not reported",
+ "sample_unit": "faulty agent trajectories",
+ "sample_size": 416,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "agentic",
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "MedGemma",
+  "benchmark's original grader",
+  "six open-weight LLM judges"
+ ],
+ "links": [
+  {
+   "rec_id": "R372",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Unsafe action discrimination",
+   "effect": "Full trajectory information reached score 0.75; actual EHR responses improved discrimination by 0.39.",
+   "quote": "With full trajectory information, the ability to distinguish unsafe actions from correct ones reaches a score of 0.75, and providing actual EHR responses improves discrimination by 0.39.",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Injected fault detection",
+   "effect": "Original grader accepted all 38 skipped-lab trajectories; LLM judges plus rule-based checker detected 97% of injected faults.",
+   "quote": "We also find that the benchmark's original grader accepts all 38 trajectories with an intentionally skipped laboratory check, while combining LLM judges with a rule-based checker informed by the full EHR record detects 97% of injected faults.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R062",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R120",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 1.0,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Combining LLM judges with rule-based checkers for agent action evaluation",
+  "Combining LLM judges with rule-based checkers to detect clinical agent errors",
+  "Giving LLM judges access to actual EHR responses improves error discrimination (+0.39)",
+  "Including agent reasoning in judge input does not improve overall detection and reduces detection of incorrect values",
+  "Including the agent's reasoning in LLM-judge inputs when evaluating clinical agent trajectories.",
+  "LLM-as-a-judge for clinical AI agent safety evaluation",
+  "Using a specialized medical LLM judge rather than a general-purpose model for clinical-agent safety judging."
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "arxiv:2611.33012",
+ "screen": {
+  "id": "arxiv:2611.33012",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "agentic",
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "LLM-judge oversight of agent actions with EHR evidence access",
+  "user": "none",
+  "reason": "Evaluates LLM judges and rule-based checkers as safety guardrails to detect unsafe clinical actions in medical AI agent trajectories via a fault-injection benchmark.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "benchmark_only",
+   "tests_practice": true,
+   "practice": "LLM-as-a-judge and rule-based oversight guardrails"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "arxiv:2611.33012",
+   "empirical": 0.96,
+   "tests_practice": 0.79,
+   "real_deployment": 0.04
+  }
+ },
+ "oa_retried": false
+}

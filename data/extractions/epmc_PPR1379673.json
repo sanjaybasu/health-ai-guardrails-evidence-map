@@ -1,0 +1,351 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "South Korea",
+   "sample_size": 128995,
+   "sample_unit": "surgical patients (VitalDB n=3,408; INSPIRE n=125,587)",
+   "models_evaluated": [
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Performance after local re-estimation versus transported model across databases",
+     "effect": "Transported model AUROC 0.6175; local re-estimation on INSPIRE recovered performance (AUROC 0.832). Intercept-and-slope updating alone was insufficient.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    },
+    {
+     "rec_id": "R123",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Performance drop when model transported to a different database",
+     "effect": "Small-sample models did not transport across databases; AUROC 0.6175 on transport.",
+     "quote": "Small-sample models did not transport across databases; because transport broke ranking itself, recovery required full local re-estimation rather than intercept-and-slope updating alone."
+    },
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "External transportability of models across cohorts",
+     "effect": "Transport failed with AUROC 0.6175 versus within-cohort performance of 0.832-0.866, showing internal validation overstates external performance.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    }
+   ],
+   "unlisted_practices": [
+    "Select algorithm (logistic regression vs gradient boosting) according to volume of local training data",
+    "Out-of-fold recalibration needed for small-sample models"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "not reported",
+   "sample_size": 128995,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "AUROC comparison of XGBoost and logistic regression",
+     "effect": "VitalDB: LR 0.845 vs XGBoost 0.741; INSPIRE: XGBoost 0.866 vs LR 0.832.",
+     "quote": "VitalDB favoured logistic regression (AUROC 0.845 vs 0.741; paired difference 0.104 [0.050 to 0.165]); INSPIRE favoured XGBoost (0.866 vs 0.832; 0.034 [0.029 to 0.038])."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Calibration slope by sample size",
+     "effect": "Small-sample slopes 0.78 to 0.99; large-sample slope 1.014.",
+     "quote": "Small-sample models needed recalibration (slope 0.78 to 0.99); the large-sample model was nearly self-calibrated (slope 1.014)."
+    },
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Transportability across databases",
+     "effect": "Transport failed with AUROC 0.6175 owing to unstable small-stratum coefficients.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Local re-estimation after failed transport",
+     "effect": "Transport AUROC 0.6175; local re-estimation on INSPIRE recovered AUROC 0.832.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    }
+   ],
+   "unlisted_practices": [
+    "Choosing prediction-model algorithm according to local data volume or sample size"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "Not reported",
+   "sample_size": 128995,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "logistic regression",
+    "XGBoost"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "discrimination of machine learning versus logistic regression across sample sizes",
+     "effect": "In VitalDB, logistic regression outperformed XGBoost (AUROC 0.845 vs 0.741; difference 0.104), whereas in INSPIRE, XGBoost outperformed logistic regression (AUROC 0.866 vs 0.832; difference 0.034).",
+     "quote": "VitalDB favoured logistic regression (AUROC 0.845 vs 0.741; paired difference 0.104 [0.050 to 0.165]); INSPIRE favoured XGBoost (0.866 vs 0.832; 0.034 [0.029 to 0.038])."
+    },
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "model discrimination upon transport across databases",
+     "effect": "Direct transport of the model across cohorts failed, with AUROC dropping to 0.6175 owing to unstable small-stratum coefficients.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "discrimination recovery through local model re-estimation",
+     "effect": "Local re-estimation on the target cohort recovered model discrimination to AUROC 0.832 after cross-database transport had failed at AUROC 0.6175.",
+     "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832)."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "South Korea",
+ "sample_unit": "patients",
+ "sample_size": 128995,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "XGBoost",
+  "logistic regression"
+ ],
+ "links": [
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Performance after local re-estimation versus transported model across databases",
+   "effect": "Transported model AUROC 0.6175; local re-estimation on INSPIRE recovered performance (AUROC 0.832). Intercept-and-slope updating alone was insufficient.",
+   "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R121",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Transportability across databases",
+   "effect": "Transport failed with AUROC 0.6175 owing to unstable small-stratum coefficients.",
+   "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832).",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R123",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Performance drop when model transported to a different database",
+   "effect": "Small-sample models did not transport across databases; AUROC 0.6175 on transport.",
+   "quote": "Small-sample models did not transport across databases; because transport broke ranking itself, recovery required full local re-estimation rather than intercept-and-slope updating alone.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "External transportability of models across cohorts",
+   "effect": "Transport failed with AUROC 0.6175 versus within-cohort performance of 0.832-0.866, showing internal validation overstates external performance.",
+   "quote": "Transport failed (AUROC 0.6175) owing to unstable small-stratum coefficients; local re-estimation on INSPIRE recovered performance (AUROC 0.832).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "AUROC comparison of XGBoost and logistic regression",
+   "effect": "VitalDB: LR 0.845 vs XGBoost 0.741; INSPIRE: XGBoost 0.866 vs LR 0.832.",
+   "quote": "VitalDB favoured logistic regression (AUROC 0.845 vs 0.741; paired difference 0.104 [0.050 to 0.165]); INSPIRE favoured XGBoost (0.866 vs 0.832; 0.034 [0.029 to 0.038]).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R107",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "discrimination of machine learning versus logistic regression across sample sizes",
+   "effect": "In VitalDB, logistic regression outperformed XGBoost (AUROC 0.845 vs 0.741; difference 0.104), whereas in INSPIRE, XGBoost outperformed logistic regression (AUROC 0.866 vs 0.832; difference 0.034).",
+   "quote": "VitalDB favoured logistic regression (AUROC 0.845 vs 0.741; paired difference 0.104 [0.050 to 0.165]); INSPIRE favoured XGBoost (0.866 vs 0.832; 0.034 [0.029 to 0.038]).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.33,
+  "sample_unit": 0.67,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Choosing prediction-model algorithm according to local data volume or sample size",
+  "Out-of-fold recalibration needed for small-sample models",
+  "Select algorithm (logistic regression vs gradient boosting) according to volume of local training data"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1379673",
+ "screen": {
+  "id": "epmc:PPR1379673",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local re-estimation and recalibration of prediction models",
+  "user": "none",
+  "reason": "The study empirically tests transportability, local model recalibration, and full local re-estimation across cohorts of varying sample sizes for surgical risk prediction models.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "local validation and model recalibration"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "epmc:PPR1379673",
+   "empirical": 0.96,
+   "tests_practice": 0.69,
+   "real_deployment": 0.07
+  }
+ },
+ "oa_retried": false
+}

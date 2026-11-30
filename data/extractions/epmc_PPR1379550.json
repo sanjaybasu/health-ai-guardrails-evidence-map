@@ -1,0 +1,126 @@
+{
+ "route": "single",
+ "fulltext": false,
+ "models": {
+  "claude": "claude-sonnet-5-5"
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "technology": [
+  "multimodal_foundation",
+  "generative_llm",
+  "any_ai"
+ ],
+ "country": "Germany",
+ "sample_size": null,
+ "sample_unit": "synthetic handwritten nursing notes",
+ "models_evaluated": [
+  "local vision-language model",
+  "OCR plus LLM two-stage pipelines (seven transcription systems, thirteen extraction systems)"
+ ],
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": true,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "German"
+ ],
+ "links": [
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "outcome": "Transcription error rate under varied image capture conditions (flatbed scan vs camera) and fonts",
+   "effect": "Deployed model median character error rate was 4.5% on flatbed scans but 33.0% on camera images; font had a large effect on OCR error rate.",
+   "quote": "The deployed model had a median character error rate of 4.5% on flatbed scans but 33.0% on camera images.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  },
+  {
+   "rec_id": "R135",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "outcome": "Performance gap between synthetic-note benchmark and pilot with real handwriting on a robot",
+   "effect": "Median CER of 1.60% on synthetic notes for the best local VLM versus 33.0% on real-handwriting camera images in the robot pilot (4.5% on flatbed scans).",
+   "quote": "The deployed model had a median character error rate of 4.5% on flatbed scans but 33.0% on camera images.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  },
+  {
+   "rec_id": "R162",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "outcome": "Hallucinated clinical entries (invented medications) in extraction from handwritten notes",
+   "effect": "All systems reported clinical entries not in the note; in notes without a medication, every system except the local VLM invented at least one medication.",
+   "quote": "In notes without a medication to be extracted, every system except the local vision-language model invented at least one medication.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "outcome": "Comparison of OCR+LLM pipelines versus vision-language models on the same notes",
+   "effect": "For transcription a local VLM was significantly more accurate than every other system (median CER 1.60%); for extraction neither architecture was consistently better across model families.",
+   "quote": "For extraction, neither architecture was consistently better across model families.",
+   "quote_score": 100.0,
+   "linked_by": [
+    "claude"
+   ],
+   "finding_agreement": null
+  }
+ ],
+ "unlisted_practices": [
+  "Image capture quality control for robot-read handwritten notes"
+ ],
+ "agreement": null,
+ "contested_links": [],
+ "id": "epmc:PPR1379550",
+ "screen": {
+  "id": "epmc:PPR1379550",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "multimodal_foundation",
+   "generative_llm",
+   "agentic"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": false,
+  "practice": "",
+  "user": "none",
+  "reason": "Evaluates accuracy, error rates, and hallucinated medications of vision-language models and OCR+LLM pipelines on synthetic and pilot handwritten nursing notes for robotic reading, but does not test an organizational deployment practice or guardrail.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": false,
+   "practice": ""
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "epmc:PPR1379550",
+   "empirical": 0.95,
+   "tests_practice": 0.34,
+   "real_deployment": 0.22
+  }
+ },
+ "oa_retried": false
+}
