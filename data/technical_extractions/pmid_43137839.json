@@ -1,0 +1,27 @@
+{
+ "id": "pmid:43137839",
+ "families": [
+  "grounding_retrieval",
+  "model_choice_adaptation",
+  "privacy_security_engineering"
+ ],
+ "links": [
+  {
+   "control_id": "T016",
+   "comparator_used": "Frozen model without retrieval augmentation, plus logistic recalibration, model updating and local retraining",
+   "finding": "mixed",
+   "outcome": "Calibration error, AUROC and net benefit for acute kidney injury and 168-hour mortality prediction across eICU-CRD hospitals",
+   "effect": "PRAM reduced calibration error for frozen logistic and gradient-boosted models. Mortality AUROC change on the frozen logistic model was +0.0201 (+0.0135 to +0.0267) with 42 variables, but +0.0015 (-0.0015 to +0.0049) without nine sparsely recorded variables. AUROC fell by more than 0.01 at 10 to 19% of hospitals and in up to 14% of 500-patient reference databases. Logistic recalibration reduced calibration error further and had equal or higher net benefit than PRAM, although its AUROC was lower. At more than half of hospitals the highest-AUROC strategy did not have the highest net benefit.",
+   "tradeoff": "No validated rule for choosing a strategy before deployment. AUROC dropped at some hospitals and in some small reference databases. In the secondary analysis, retrieval from partner hospitals exposed patient feature vectors to queries. The definition of similar patients, the number to retrieve and the mixing rule remain open.",
+   "quote": "Across hospitals in the eICU Collaborative Research Database (eICU-CRD), PRAM reduced calibration error for frozen logistic and gradient-boosted models, with the lower 95% bootstrap confidence limit for the change in mean area under the receiver operating characteristic curve (AUROC) above - 0.01.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "local recalibration and post-hoc retrieval augmentation"
+}

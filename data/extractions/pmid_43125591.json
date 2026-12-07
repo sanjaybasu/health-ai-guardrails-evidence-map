@@ -1,0 +1,357 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "China",
+   "sample_size": 12243,
+   "sample_unit": "starting-dose IVF/ICSI cycles (pooled model); 1169 cycles for dose-adjustment analysis",
+   "models_evaluated": [
+    "POvaStim (frozen original starting-dose and dose-adjustment models)",
+    "preparation-specific refitted POvaStim models",
+    "AMH-only log-linear model",
+    "La Marca nomogram",
+    "fixed 150 IU and 225 IU doses"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R123",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Frozen model MAE versus group-specific models across protocols and preparations, with prespecified equivalence margin",
+     "effect": "Frozen model MAE exceeded group-specific models by 1.2 to 5.6 IU, within the \u00b112.5 IU equivalence margin in all 6 groups; 9% to 55% of individual recommendations differed by >25 IU.",
+     "quote": "Compared with models refitted in each group, the MAE of the frozen model was higher by 1.2 IU (95% CI 0.0-2.5) for antagonist-Gonal-f, 4.0 IU (95% CI 1.9-6.1) for antagonist-Lishenbao, 2.5 IU (95% CI \u22121.8 to 7.4) for antagonist-Puregon, 1.3 IU (95% CI 0.0-2.8) for long-Gonal-f, 5.6 IU (95% CI 3.0-8.0) for long-Lishenbao, and 4.2 IU (95% CI \u22121.2 to 9.3) for long-Puregon, meeting the \u00b112.5 IU equivalence margin in all 6 groups ( Table 1 )."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Effect of local refitting or recalibration on dose agreement versus frozen model",
+     "effect": "Refitted group-specific models lowered MAE by only 1.2 to 5.6 IU; recalibration with group intercepts (-7.0% to +10.5%) still left 8.1% to 29.6% of recommendations differing by >25 IU from group-specific models.",
+     "quote": "After recalibration, the proportion of validation cycles in which the recalibrated and group-specific models\u2019 dose recommendations differed by more than 25 IU ranged from 129 of 1593 (8.1%) for Gonal-f to 173 of 584 (29.6%) for Lishenbao, both in the GnRH antagonist protocol."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Inflation of apparent accuracy by R2 on the log-sensitivity scale versus the dose scale",
+     "effect": "R2 for log ovarian sensitivity (0.82-0.94) overstated dose-scale accuracy (log-dose R2 0.27-0.62) because predicted oocyte yield is a function of the same predictors.",
+     "quote": "R 2 for log OS (95% CI 0.82\u20100.94) was much higher than R 2 for log dose (95% CI 0.27\u20100.62), consistent with the algebraic relationship described in the Methods section ( Multimedia Appendix 1 )."
+    },
+    {
+     "rec_id": "R075",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Generalization of model performance to different protocols and preparations from development data",
+     "effect": "Frozen model transported with small accuracy loss (MAE 43.6-56.6 IU), but accuracy was lowest in the long-protocol Puregon group and systematic differences ranged from -9.9% to +7.7%.",
+     "quote": "The MAE ranged from 43.6 to 56.6 IU, 28.8% (106/368; long GnRH agonist, Puregon) to 39.1% (762/1948; GnRH antagonist, Lishenbao) of the recommendations were within 25 IU, and the mean difference from the administered dose ranged from \u22129.9% (long protocol, Puregon) to +7.7% (antagonist protocol, Gonal-f), with calibration slopes of 0.71 to 1.11."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "POvaStim agreement with administered dose versus simpler benchmarks (AMH-only, nomogram, fixed doses)",
+     "effect": "POvaStim agreed more closely than benchmarks, but advantage over AMH-only model was modest: 4 to 6 IU for refitted and 0.3 to 4.3 IU for frozen model.",
+     "quote": "The POvaStim models agreed more closely with the administered dose than the benchmarks did ( Table 2 and Multimedia Appendix 4 ), but the advantage over an AMH-only model was modest: 4 to 6 IU for the refitted models and 0.3 to 4.3 IU for the frozen original model."
+    }
+   ],
+   "unlisted_practices": [
+    "Evaluating a single frozen model across treatment protocols and drug preparations rather than building protocol-specific models",
+    "Reporting accuracy on the clinical dose scale (IU) rather than on a transformed scale"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "any_ai",
+    "predictive_risk"
+   ],
+   "country": "China",
+   "sample_size": 13433,
+   "sample_unit": "ovarian stimulation cycles",
+   "models_evaluated": [
+    "POvaStim frozen original starting-dose model",
+    "POvaStim original dose-adjustment model",
+    "group-specific refitted POvaStim models",
+    "AMH-only log-linear dose model",
+    "La Marca nomogram",
+    "fixed 150 IU dose",
+    "fixed 225 IU dose",
+    "classification tree for predicted dose change"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "metric scale overstates accuracy",
+     "effect": "log OS R2 0.82\u20100.94 vs log-dose R2 0.27\u20100.62.",
+     "quote": "R 2 for log OS (95% CI 0.82\u20100.94) was much higher than R 2 for log dose (95% CI 0.27\u20100.62), consistent with the algebraic relationship described in the Methods section ( Multimedia Appendix 1 )."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "comparison with simpler benchmarks",
+     "effect": "POvaStim was closer than benchmarks; AMH-only advantage modest: 4 to 6 IU refitted, 0.3 to 4.3 IU frozen.",
+     "quote": "The POvaStim models agreed more closely with the administered dose than the benchmarks did ( Table 2 and Multimedia Appendix 4 ), but the advantage over an AMH-only model was modest: 4 to 6 IU for the refitted models and 0.3 to 4.3 IU for the frozen original model."
+    },
+    {
+     "rec_id": "R546",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "transportability across protocols and preparations",
+     "effect": "Frozen model \u0394MAE 1.2-5.6 IU within \u00b112.5 margin; 9%-55% recommendations differed >25 IU.",
+     "quote": "Its MAE exceeded that of group-specific models by 1.2 to 5.6 IU, within the equivalence margin in all groups, although 9% to 55% of individual recommendations differed by more than 25 IU."
+    }
+   ],
+   "unlisted_practices": [
+    "Evaluating a unified biology-driven dosing model versus protocol- or preparation-specific model rebuilding."
+   ]
+  },
+  "gemini": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "China",
+   "sample_size": 12243,
+   "sample_unit": "cycles",
+   "models_evaluated": [
+    "POvaStim"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "en"
+   ],
+   "links": [
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "overstatement of accuracy from metric selection",
+     "effect": "R2 for log ovarian sensitivity (0.82-0.94) overstated dose-scale accuracy (log-dose R2 0.27-0.62)",
+     "quote": "R 2 values for log ovarian sensitivity (0.82-0.94) overstated dose-scale accuracy (log-dose R 2 0.27-0.62) because predicted oocyte yield is a function of the same predictors."
+    },
+    {
+     "rec_id": "R546",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "generalizability of dosing model across protocols and drug preparations",
+     "effect": "Frozen model MAE exceeded group-specific models by 1.2 to 5.6 IU, within the equivalence margin, but 9% to 55% of individual recommendations differed by >25 IU",
+     "quote": "Its MAE exceeded that of group-specific models by 1.2 to 5.6 IU, within the equivalence margin in all groups, although 9% to 55% of individual recommendations differed by more than 25 IU."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "retrospective_replay_with_raters",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "China",
+ "sample_unit": "starting-dose IVF/ICSI cycles (pooled model); 1169 cycles for dose-adjustment analysis",
+ "sample_size": 12243,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "en"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "AMH-only log-linear dose model",
+  "AMH-only log-linear model",
+  "La Marca nomogram",
+  "POvaStim",
+  "POvaStim (frozen original starting-dose and dose-adjustment models)",
+  "POvaStim frozen original starting-dose model",
+  "POvaStim original dose-adjustment model",
+  "classification tree for predicted dose change",
+  "fixed 150 IU and 225 IU doses",
+  "fixed 150 IU dose",
+  "fixed 225 IU dose",
+  "group-specific refitted POvaStim models",
+  "preparation-specific refitted POvaStim models"
+ ],
+ "links": [
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Inflation of apparent accuracy by R2 on the log-sensitivity scale versus the dose scale",
+   "effect": "R2 for log ovarian sensitivity (0.82-0.94) overstated dose-scale accuracy (log-dose R2 0.27-0.62) because predicted oocyte yield is a function of the same predictors.",
+   "quote": "R 2 for log OS (95% CI 0.82\u20100.94) was much higher than R 2 for log dose (95% CI 0.27\u20100.62), consistent with the algebraic relationship described in the Methods section ( Multimedia Appendix 1 ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "POvaStim agreement with administered dose versus simpler benchmarks (AMH-only, nomogram, fixed doses)",
+   "effect": "POvaStim agreed more closely than benchmarks, but advantage over AMH-only model was modest: 4 to 6 IU for refitted and 0.3 to 4.3 IU for frozen model.",
+   "quote": "The POvaStim models agreed more closely with the administered dose than the benchmarks did ( Table 2 and Multimedia Appendix 4 ), but the advantage over an AMH-only model was modest: 4 to 6 IU for the refitted models and 0.3 to 4.3 IU for the frozen original model.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R546",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "transportability across protocols and preparations",
+   "effect": "Frozen model \u0394MAE 1.2-5.6 IU within \u00b112.5 margin; 9%-55% recommendations differed >25 IU.",
+   "quote": "Its MAE exceeded that of group-specific models by 1.2 to 5.6 IU, within the equivalence margin in all groups, although 9% to 55% of individual recommendations differed by more than 25 IU.",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of local refitting or recalibration on dose agreement versus frozen model",
+   "effect": "Refitted group-specific models lowered MAE by only 1.2 to 5.6 IU; recalibration with group intercepts (-7.0% to +10.5%) still left 8.1% to 29.6% of recommendations differing by >25 IU from group-specific models.",
+   "quote": "After recalibration, the proportion of validation cycles in which the recalibrated and group-specific models\u2019 dose recommendations differed by more than 25 IU ranged from 129 of 1593 (8.1%) for Gonal-f to 173 of 584 (29.6%) for Lishenbao, both in the GnRH antagonist protocol.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R075",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Generalization of model performance to different protocols and preparations from development data",
+   "effect": "Frozen model transported with small accuracy loss (MAE 43.6-56.6 IU), but accuracy was lowest in the long-protocol Puregon group and systematic differences ranged from -9.9% to +7.7%.",
+   "quote": "The MAE ranged from 43.6 to 56.6 IU, 28.8% (106/368; long GnRH agonist, Puregon) to 39.1% (762/1948; GnRH antagonist, Lishenbao) of the recommendations were within 25 IU, and the mean difference from the administered dose ranged from \u22129.9% (long protocol, Puregon) to +7.7% (antagonist protocol, Gonal-f), with calibration slopes of 0.71 to 1.11.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R123",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.33,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Evaluating a single frozen model across treatment protocols and drug preparations rather than building protocol-specific models",
+  "Evaluating a unified biology-driven dosing model versus protocol- or preparation-specific model rebuilding.",
+  "Reporting accuracy on the clinical dose scale (IU) rather than on a transformed scale"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43125591",
+ "screen": {
+  "id": "pmid:43125591",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local validation and recalibration before deployment (frozen model vs refitted group-specific models)",
+  "user": "clinician_or_staff",
+  "reason": "The study directly tests whether an existing clinical decision-support model (POvaStim) can be transported across different clinical protocols and preparations without rebuilding or recalibration vs. using group-specific refitted models.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "local validation / transportability without recalibration"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43125591",
+   "empirical": 0.97,
+   "tests_practice": 0.71,
+   "real_deployment": 0.1
+  }
+ },
+ "oa_retried": false
+}

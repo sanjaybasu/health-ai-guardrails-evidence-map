@@ -1,0 +1,377 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Taiwan",
+   "sample_size": 20,
+   "sample_unit": "benchmark questions (80 outputs rated by 6 clinical evaluators)",
+   "models_evaluated": [
+    "Llama-3.1 70B Instruct",
+    "Llama-3.1 8B Instruct",
+    "Llama-3.1 70B Instruct + RAG",
+    "Llama-3.1 8B Instruct + RAG"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "Traditional Chinese"
+   ],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Human-rated accuracy, patient-friendliness, safety of LLM answers with vs without RAG grounding",
+     "effect": "RAG raised 6-rater mean accuracy 4.08 to 4.58 (70B) and 2.90 to 4.45 (8B); 70B safety gain modest (0.23, P=.06), 8B safety gain 1.13 (P<.001). Prompt differences confounded.",
+     "quote": "In this exploratory 20-question benchmark, RAG-enabled configurations achieved higher human-rated scores, particularly for 8B."
+    },
+    {
+     "rec_id": "R176",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Refusal/deferral behavior of non-RAG models on routine patient education questions",
+     "effect": "5 of 20 (25%) questions led 8B non-RAG to decline to answer; not observed in RAG conditions. Refusals did not provide requested information.",
+     "quote": "Overall, 5 of the 20 (25%) questions prompted the 8B non-RAG model to decline to answer because of uncertainty; this behavior was not observed in RAG conditions."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Residual clinical inaccuracies in LLM outputs, including RAG outputs, against reference answers",
+     "effect": "Non-RAG 8B asserted patients retain radioactive substances; RAG outputs for the same question reproduced imprecise explanation about transient radioactive material. Lowest RAG accuracy mean 3.00.",
+     "quote": "These statements should not be treated as evidence of factual correctness."
+    },
+    {
+     "rec_id": "R162",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Misinformation and residual weaknesses in AI outputs requiring clinician verification",
+     "effect": "Non-RAG 8B produced misleading statements and a fictional medical team; RAG outputs retained procedural specificity and completeness concerns, so clinical review remained necessary.",
+     "quote": "Clinical review of both source materials and generated responses therefore remains necessary."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Interrater reliability of human evaluators grading LLM outputs",
+     "effect": "ICC(2,1) 0.05 to 0.56; ICC(2,6) 0.24 to 0.88; in 6 of 12 conditions the ICC(2,6) 95% CI included zero.",
+     "quote": "In 6 of the 12 conditions, the ICC (2,6) 95% CI included zero, indicating that the reliability of the 6-rater mean was not distinguishable from zero in those conditions."
+    },
+    {
+     "rec_id": "R102",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Evaluator independence from development in grading LLM outputs",
+     "effect": "All 6 evaluators were coauthors/coinvestigators; study team already knew the direction of effect; blinding to condition not formally assessed.",
+     "quote": "Second, all 6 evaluators were coauthors but were independent of reference-answer preparation."
+    },
+    {
+     "rec_id": "R299",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Inappropriate tone (alarmist language) in non-RAG LLM patient education responses",
+     "effect": "70B non-RAG outputs were verbose with alarmist language; patient-friendliness 4.07 vs 4.71 with RAG (contrast 0.64, P<.001); 8B 3.12 vs 4.56.",
+     "quote": "The 70B non-RAG outputs were generally verbose and contained alarmist language, whereas the 8B non-RAG model declined to answer 5 questions and produced misleading statements in additional cases."
+    }
+   ],
+   "unlisted_practices": [
+    "Using a smaller 8B model with RAG to approach 70B performance and lower latency",
+    "LLM-as-judge scoring compared with clinician ratings (weaker agreement for safety, positive bias)",
+    "Retrieval with FAISS top-30 and cross-encoder reranking to top-5 passages"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Taiwan",
+   "sample_size": 20,
+   "sample_unit": "Traditional Chinese patient education questions",
+   "models_evaluated": [
+    "Llama-3.1 70B Instruct",
+    "Llama-3.1 70B Instruct + RAG",
+    "Llama-3.1 8B Instruct",
+    "Llama-3.1 8B Instruct + RAG",
+    "Llama-3.1 70B Instruct as judge LLM"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "Traditional Chinese"
+   ],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "human-rated response quality",
+     "effect": "RAG contrasts: accuracy +0.50 (70B), +1.55 (8B); patient-friendliness +0.64, +1.44; safety +0.23, +1.13.",
+     "quote": "Accuracy improved by 1.55 points for 8B compared with 0.50 for 70B, patient-friendliness by 1.44 versus 0.64 points, and safety by 1.13 versus 0.23 points."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "clinical misinformation in responses",
+     "effect": "8B non-RAG falsely said patients retain radioactive substances and invented a \u201cDiagnostic Radiation Medical Team\u201d for question 16.",
+     "quote": "Most notably, for benchmark question 16, which asked whether patients undergoing radiation therapy carry radioactive material, the model incorrectly asserted that patients retain radioactive substances during and after treatment, described 5 acute side effects of radiation, and detailed measures that a fictional \u201cDiagnostic Radiation Medical Team\u201d supposedly takes to reduce radiation impact on normal organs."
+    },
+    {
+     "rec_id": "R299",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "alarmist patient-facing language",
+     "effect": "70B non-RAG often verbose/alarmist and could heighten patient anxiety; 8B non-RAG had 5 refusals and misleading statements.",
+     "quote": "The 70B non-RAG outputs were often verbose and sometimes used alarmist language that could heighten patient anxiety rather than provide reassurance."
+    },
+    {
+     "rec_id": "R176",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "excessive refusals on routine questions",
+     "effect": "5 of 20 (25%) questions triggered 8B non-RAG refusals; this was not observed in RAG conditions.",
+     "quote": "Overall, 5 of the 20 (25%) questions prompted the 8B non-RAG model to decline to answer because of uncertainty; this behavior was not observed in RAG conditions."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "human-rating reliability",
+     "effect": "ICC(2,1) 0.05-0.56; ICC(2,6) 0.24-0.88; 6/12 ICC(2,6) CIs included zero.",
+     "quote": "In 6 of the 12 conditions, the ICC (2,6) 95% CI included zero, indicating that the reliability of the 6-rater mean was not distinguishable from zero in those conditions."
+    }
+   ],
+   "unlisted_practices": [
+    "Using a smaller 8B RAG-enabled model instead of a 70B RAG-enabled model for radiation oncology patient education",
+    "Using an LLM-as-judge to score patient-facing educational outputs against reference answers"
+   ]
+  },
+  "gemini": {
+   "design": "vignette_simulation",
+   "setting": "offline_or_simulated",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Taiwan",
+   "sample_size": 20,
+   "sample_unit": "questions",
+   "models_evaluated": [
+    "Llama-3.1 70B Instruct",
+    "Llama-3.1 8B Instruct"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "Traditional Chinese"
+   ],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "accuracy, patient-friendliness, and safety of patient education answers",
+     "effect": "For 70B, RAG increased accuracy (4.58 vs 4.08), patient-friendliness (4.71 vs 4.07), and safety (4.70 vs 4.47); for 8B, accuracy increased (4.45 vs 2.90), patient-friendliness (4.56 vs 3.12), and safety (4.70 vs 3.58).",
+     "quote": "For 70B without versus with RAG, mean scores were 4.08 (SD 0.61) vs 4.58 (SD 0.44) for accuracy, 4.07 (SD 0.43) vs 4.71 (SD 0.22) for patient-friendliness, and 4.47 (SD 0.48) vs 4.70 (SD 0.38) for safety; corresponding 8B scores were 2.90 (SD 1.33) vs 4.45 (SD 0.45), 3.12 (SD 1.14) vs 4.56 (SD 0.41), and 3.58 (SD 0.82) vs 4.70 (SD 0.37)."
+    }
+   ],
+   "unlisted_practices": [
+    "Using a large language model as an automated judge (LLM-as-a-judge) to evaluate response accuracy and safety"
+   ]
+  }
+ },
+ "design": "other",
+ "setting": "offline_or_simulated",
+ "user": "patient",
+ "country": "Taiwan",
+ "sample_unit": "benchmark questions (80 outputs rated by 6 clinical evaluators)",
+ "sample_size": 20,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": true,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "Traditional Chinese"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "Llama-3.1 70B Instruct",
+  "Llama-3.1 70B Instruct + RAG",
+  "Llama-3.1 70B Instruct as judge LLM",
+  "Llama-3.1 8B Instruct",
+  "Llama-3.1 8B Instruct + RAG"
+ ],
+ "links": [
+  {
+   "rec_id": "R482",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Human-rated accuracy, patient-friendliness, safety of LLM answers with vs without RAG grounding",
+   "effect": "RAG raised 6-rater mean accuracy 4.08 to 4.58 (70B) and 2.90 to 4.45 (8B); 70B safety gain modest (0.23, P=.06), 8B safety gain 1.13 (P<.001). Prompt differences confounded.",
+   "quote": "In this exploratory 20-question benchmark, RAG-enabled configurations achieved higher human-rated scores, particularly for 8B.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R176",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 0.5,
+   "outcome": "Refusal/deferral behavior of non-RAG models on routine patient education questions",
+   "effect": "5 of 20 (25%) questions led 8B non-RAG to decline to answer; not observed in RAG conditions. Refusals did not provide requested information.",
+   "quote": "Overall, 5 of the 20 (25%) questions prompted the 8B non-RAG model to decline to answer because of uncertainty; this behavior was not observed in RAG conditions.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Residual clinical inaccuracies in LLM outputs, including RAG outputs, against reference answers",
+   "effect": "Non-RAG 8B asserted patients retain radioactive substances; RAG outputs for the same question reproduced imprecise explanation about transient radioactive material. Lowest RAG accuracy mean 3.00.",
+   "quote": "These statements should not be treated as evidence of factual correctness.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R093",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 0.5,
+   "outcome": "Interrater reliability of human evaluators grading LLM outputs",
+   "effect": "ICC(2,1) 0.05 to 0.56; ICC(2,6) 0.24 to 0.88; in 6 of 12 conditions the ICC(2,6) 95% CI included zero.",
+   "quote": "In 6 of the 12 conditions, the ICC (2,6) 95% CI included zero, indicating that the reliability of the 6-rater mean was not distinguishable from zero in those conditions.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R299",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Inappropriate tone (alarmist language) in non-RAG LLM patient education responses",
+   "effect": "70B non-RAG outputs were verbose with alarmist language; patient-friendliness 4.07 vs 4.71 with RAG (contrast 0.64, P<.001); 8B 3.12 vs 4.56.",
+   "quote": "The 70B non-RAG outputs were generally verbose and contained alarmist language, whereas the 8B non-RAG model declined to answer 5 questions and produced misleading statements in additional cases.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R162",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R102",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.33,
+  "setting": 0.67,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "LLM-as-judge scoring compared with clinician ratings (weaker agreement for safety, positive bias)",
+  "Retrieval with FAISS top-30 and cross-encoder reranking to top-5 passages",
+  "Using a large language model as an automated judge (LLM-as-a-judge) to evaluate response accuracy and safety",
+  "Using a smaller 8B RAG-enabled model instead of a 70B RAG-enabled model for radiation oncology patient education",
+  "Using a smaller 8B model with RAG to approach 70B performance and lower latency",
+  "Using an LLM-as-judge to score patient-facing educational outputs against reference answers"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43116795",
+ "screen": {
+  "id": "pmid:43116795",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "retrieval-augmented generation grounding",
+  "user": "patient",
+  "reason": "The study directly evaluates the effect of adding retrieval-augmented generation (RAG) grounding compared to baseline non-RAG models on accuracy, safety, and patient-friendliness for patient education queries.",
+  "jev": {
+   "id": "pmid:43116795",
+   "empirical": 0.97,
+   "tests_practice": 0.94,
+   "real_deployment": 0.05
+  }
+ },
+ "oa_retried": false
+}

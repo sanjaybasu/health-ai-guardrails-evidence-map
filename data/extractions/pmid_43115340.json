@@ -1,0 +1,350 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "United States",
+   "sample_size": 200,
+   "sample_unit": "patients (2016 unique patient-trial pairs adjudicated)",
+   "models_evaluated": [
+    "Lumen AI (GPT-5-mini)",
+    "TrialGPT-style comparator (BM25 + GPT-5-mini)"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Lumen high-likelihood precision, cost and runtime versus TrialGPT-style comparator on same data",
+     "effect": "Lumen precision 130/142 (91.5%) vs comparator 134/158 (84.8%); covered 98 vs 103 patients; cost $2.68 vs $55.81; runtime ~3 vs ~9 hours.",
+     "quote": "Lumen covered 5 fewer patients but had higher precision in the reviewed subset."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Reference-standard labeling by single reviewers without inter-rater agreement",
+     "effect": "Each pair reviewed once by one reviewer; no inter-rater agreement estimated; Phase 2 positive-label rates ranged from 16.5% to 39.0% across reviewers.",
+     "quote": "Each patient-trial match was reviewed once."
+    },
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Generalizability limits of validation on single-site inpatient cohort",
+     "effect": "Retrospective single inpatient cardiology cohort (MIMIC-IV), one trial snapshot, one LLM; prospective and external validation not performed; inpatients differ from ambulatory trial populations.",
+     "quote": "Finally, the study was conducted retrospectively in a single inpatient cardiology cohort using 1 trial snapshot and 1 LLM."
+    },
+    {
+     "rec_id": "R105",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Second-pass LLM review effect on proportion of plausible pairs sent to reviewers",
+     "effect": "Plausible proportion rose from 42.5% to 91.5% (2.15-fold) and review volume fell 85.8%, but only 30.6% of plausible pairs retained; patient coverage fell from 176 to 98.",
+     "quote": "This review increased the proportion of plausible pairs 2.15-fold, from 42.5% to 91.5%, while retaining 30.6% of plausible pairs."
+    }
+   ],
+   "unlisted_practices": [
+    "Second-pass LLM review filtering to trade coverage for precision in trial matching",
+    "Component ablation of LLM reranker, deterministic reranker, and decision context in a matching pipeline"
+   ]
+  },
+  "openai": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "United States",
+   "sample_size": 2016,
+   "sample_unit": "manually adjudicated patient-trial pairs from 200 patients",
+   "models_evaluated": [
+    "Lumen AI production configuration",
+    "Lumen AI no second-pass review",
+    "Lumen AI no LLM reranker",
+    "Lumen AI no deterministic reranker",
+    "Lumen AI second pass without decision context",
+    "TrialGPT-style matching system",
+    "GPT-5-mini"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "top-5 match plausibility",
+     "effect": "425/1000 production top-5 pairs were screening-plausible (42.5%; 95% CI, 39.5%\u201345.6%).",
+     "quote": "The top-5 production runs produced 425/1000 screening-plausible pairs (42.5%; 95% CI, 39.5%\u201345.6%)."
+    },
+    {
+     "rec_id": "R518",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "prioritized shortlist precision",
+     "effect": "Second-pass review increased plausible-pair proportion 2.15-fold, from 42.5% to 91.5%, while retaining 30.6%.",
+     "quote": "This review increased the proportion of plausible pairs 2.15-fold, from 42.5% to 91.5%, while retaining 30.6% of plausible pairs."
+    },
+    {
+     "rec_id": "R067",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "plausible matches retained by filter",
+     "effect": "Automated second-pass filtering retained 130/425 plausible pairs (30.6%) and covered 98/176 patients (55.7%).",
+     "quote": "However, the pipeline was selective, only retaining 130/425 plausible pairs (30.6%; 95% CI, 26.4%\u201335.1%) and covering 98/176 patients (55.7%; 95% CI, 48.3%\u201362.8%)."
+    },
+    {
+     "rec_id": "R161",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "plausibility of nonadvanced matches",
+     "effect": "295/858 nonadvanced pairs remained plausible (34.4%); advanced pairs were 91.5% vs 34.4% plausible.",
+     "quote": "From the 858 nonadvanced pairs, 295 remained plausible upon further manual inspection (34.4%; 95% CI, 31.3%\u201337.6%), meaning advanced pairs were 2.66 times as likely as nonadvanced pairs to be plausible (91.5% vs 34.4%)."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Lumen versus TrialGPT-style performance",
+     "effect": "Comparator covered 103 vs 98 patients but had lower precision (84.8%), higher API cost, and roughly 3\u00d7 runtime.",
+     "quote": "The TrialGPT comparator covered slightly more patients (103 vs 98) but had lower reviewed-subset precision (84.8%) with higher reported API cost and roughly 3\u00d7 the runtime."
+    }
+   ],
+   "unlisted_practices": [
+    "Component-removal ablations of deterministic reranking, intermediate LLM reranking, and decision-context inputs for patient-trial matching"
+   ]
+  },
+  "gemini": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "United States",
+   "sample_size": 200,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "GPT-5-mini"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R161",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "plausible matches among AI-deprioritized patient-trial pairs",
+     "effect": "295 of 858 (34.4%) nonadvanced pairs were plausible upon manual review, with the pipeline retaining only 130 of 425 (30.6%) plausible pairs and missing 69.4% of plausible matches",
+     "quote": "From the 858 nonadvanced pairs, 295 remained plausible upon further manual inspection (34.4%; 95% CI, 31.3%\u201337.6%), meaning advanced pairs were 2.66 times as likely as nonadvanced pairs to be plausible (91.5% vs 34.4%)."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "retrospective_replay_with_raters",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "patients (2016 unique patient-trial pairs adjudicated)",
+ "sample_size": 200,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "GPT-5-mini",
+  "Lumen AI (GPT-5-mini)",
+  "Lumen AI no LLM reranker",
+  "Lumen AI no deterministic reranker",
+  "Lumen AI no second-pass review",
+  "Lumen AI production configuration",
+  "Lumen AI second pass without decision context",
+  "TrialGPT-style comparator (BM25 + GPT-5-mini)",
+  "TrialGPT-style matching system"
+ ],
+ "links": [
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 0.5,
+   "outcome": "Lumen high-likelihood precision, cost and runtime versus TrialGPT-style comparator on same data",
+   "effect": "Lumen precision 130/142 (91.5%) vs comparator 134/158 (84.8%); covered 98 vs 103 patients; cost $2.68 vs $55.81; runtime ~3 vs ~9 hours.",
+   "quote": "Lumen covered 5 fewer patients but had higher precision in the reviewed subset.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R161",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "plausibility of nonadvanced matches",
+   "effect": "295/858 nonadvanced pairs remained plausible (34.4%); advanced pairs were 91.5% vs 34.4% plausible.",
+   "quote": "From the 858 nonadvanced pairs, 295 remained plausible upon further manual inspection (34.4%; 95% CI, 31.3%\u201337.6%), meaning advanced pairs were 2.66 times as likely as nonadvanced pairs to be plausible (91.5% vs 34.4%).",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R093",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Reference-standard labeling by single reviewers without inter-rater agreement",
+   "effect": "Each pair reviewed once by one reviewer; no inter-rater agreement estimated; Phase 2 positive-label rates ranged from 16.5% to 39.0% across reviewers.",
+   "quote": "Each patient-trial match was reviewed once.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R518",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "prioritized shortlist precision",
+   "effect": "Second-pass review increased plausible-pair proportion 2.15-fold, from 42.5% to 91.5%, while retaining 30.6%.",
+   "quote": "This review increased the proportion of plausible pairs 2.15-fold, from 42.5% to 91.5%, while retaining 30.6% of plausible pairs.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R105",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R067",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 1.0,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Component ablation of LLM reranker, deterministic reranker, and decision context in a matching pipeline",
+  "Component-removal ablations of deterministic reranking, intermediate LLM reranking, and decision-context inputs for patient-trial matching",
+  "Second-pass LLM review filtering to trade coverage for precision in trial matching"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43115340",
+ "screen": {
+  "id": "pmid:43115340",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "second-pass LLM review / reranking",
+  "user": "clinician_or_staff",
+  "reason": "The study evaluates an LLM clinical trial matching pipeline on retrospective patient records, specifically testing the addition of a second-pass LLM review/reranker safeguard to boost precision before clinician review.",
+  "jev": {
+   "id": "pmid:43115340",
+   "empirical": 0.96,
+   "tests_practice": 0.88,
+   "real_deployment": 0.11
+  }
+ },
+ "oa_retried": false
+}

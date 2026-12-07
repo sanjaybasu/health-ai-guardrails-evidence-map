@@ -1,0 +1,26 @@
+{
+ "id": "epmc:PPR1382945",
+ "families": [
+  "input_data_handling",
+  "presentation_explanation",
+  "uncertainty_deferral"
+ ],
+ "links": [
+  {
+   "control_id": "T049",
+   "comparator_used": "Youden-index thresholds versus post hoc thresholds capping false positives, both set on the local calibration half; no comparison against the vendor or developer default threshold",
+   "finding": "mixed",
+   "outcome": "Ability of locally set thresholds to meet the false-positive limit and keep sensitivity for haemorrhage detection",
+   "effect": "Youden thresholds exceeded the false-positive limit; post hoc thresholds capping false positives met it, but sensitivity stayed 55%. On the sealed test set, any-haemorrhage AUC was 0.68, specificity 81%, NPV 79%.",
+   "tradeoff": "Meeting the false-positive cap gave no sensitivity gain. The model still missed nearly half of bleeds and was not safe for triage or rule-out.",
+   "quote": "Local threshold calibration did not make the model safe for triage or for ruling out haemorrhage, although an unconfirmed subdural signal remained.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "real_deployment",
+ "design_hint": "local validation and threshold calibration in silent mode before go-live"
+}

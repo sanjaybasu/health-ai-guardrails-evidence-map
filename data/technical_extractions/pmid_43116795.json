@@ -1,0 +1,42 @@
+{
+ "id": "pmid:43116795",
+ "families": [
+  "grounding_retrieval",
+  "model_choice_adaptation",
+  "prompting",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T026",
+   "comparator_used": "Same Llama-3.1 70B and 8B models without retrieval (safety-constrained non-RAG configurations), rated by 6 clinical evaluators on 1-5 scales",
+   "finding": "favours_control",
+   "outcome": "Human-rated accuracy, patient-friendliness and safety of answers to 20 radiation oncology patient education questions",
+   "effect": "70B non-RAG vs RAG: accuracy 4.08 vs 4.58, patient-friendliness 4.07 vs 4.71, safety 4.47 vs 4.70. Mixed-model contrasts for 70B: 0.50 (95% CI 0.24-0.76), 0.64 (95% CI 0.41-0.88), and 0.23 (95% CI -0.01 to 0.47; P=.06). 8B non-RAG vs RAG: accuracy 2.90 vs 4.45, patient-friendliness 3.12 vs 4.56, safety 3.58 vs 4.70. Contrasts for 8B: 1.55, 1.44 and 1.13 (all P<.001). Gains were larger for 8B (interaction P<.001).",
+   "tradeoff": "The comparison reflects both retrieved context and differing prompt instructions. The 70B safety gain was modest and not significant. Interrater reliability varied. RAG mean total response times were 1.71 s (8B) and 2.98 s (70B).",
+   "quote": "In this exploratory 20-question benchmark, RAG-enabled configurations achieved higher human-rated scores, particularly for 8B.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T031",
+   "comparator_used": "Mean ratings from 6 clinical evaluators (human expert review of all outputs)",
+   "finding": "mixed",
+   "outcome": "Agreement of the Llama-3.1 70B judge LLM scores with the 6-rater mean",
+   "effect": "Spearman correlations of 0.709 for accuracy, 0.607 for patient-friendliness and 0.463 for safety (all P<.001)",
+   "tradeoff": "Judge LLM agreement was weaker for safety, so continued clinical expert oversight is advised.",
+   "quote": "Judge LLM scores showed Spearman correlations of 0.709 for accuracy, 0.607 for patient-friendliness, and 0.463 for safety with the 6-rater mean (all <i>P</i><.001).",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "retrieval-augmented generation grounding"
+}

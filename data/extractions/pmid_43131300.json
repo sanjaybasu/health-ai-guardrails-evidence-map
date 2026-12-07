@@ -1,0 +1,353 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Australia",
+   "sample_size": 111,
+   "sample_unit": "patient discharge questions",
+   "models_evaluated": [
+    "GPT-4o",
+    "Qwen 2.5 Max",
+    "RAGFlow RAG pipeline"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Consumer preference and perceived empathy ranking of AI configurations versus clinician-written answers on same questions",
+     "effect": "Consumers preferred AI responses over clinical expert answers (H = 103.87; p = 2.78 \u00d7 10\u207b\u00b2\u00b3) and ranked them higher for perceived empathy (H = 132.53; p = 1.67 \u00d7 10\u207b\u00b2\u2079).",
+     "quote": "Consumers preferred AI-generated responses over clinical expert answers (H = 103.87; p = 2.78 \u00d7 10 \u207b 23 ) and ranked them higher for perceived empathy (H = 132.53; p = 1.67 \u00d7 10 \u207b 29 )."
+    },
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Proportion of unsafe responses with versus without retrieval knowledge-base grounding",
+     "effect": "GPT-4o unsafe responses rose with augmentation (baseline 0.9% vs 9.5-9.9%, p=0.026); QWen fell (9.9% to 3.6-4.5%, p=0.158, not significant).",
+     "quote": "Augmenting language models with context-specific knowledge bases did not lead to safer responses."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Clinician-rated safety risk of AI responses versus reference of clinician answers",
+     "effect": "Safe for 93.7% of clinician answers, 90.1-99.1% of GPT-4o and 90.1-96.4% of QWen responses; higher-risk categories 0.9% clinician, 2.7% GPT-4o+DS+QA, 0.9% QWen+DS+QA.",
+     "quote": "Answers were found to be safe for 93.7% of answers from clinical experts, 90.1% to 99.1% of responses from GPT-4o configurations, and 90.1% to 96.4% of responses from QWen-2.5 configurations."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Correlation of ROUGE, BLEU, BERTScore with consumer preference and empathy rankings",
+     "effect": "Spearman correlations between rankings and language metrics were close to zero and not significant; metrics did not reflect human preference.",
+     "quote": "Across all three metrics, Spearman rank correlation coefficients between ranking level and metric values were close to zero and not statistically significant, indicating no monotonic association between human rankings and automated language measures ( S4 Table )."
+    },
+    {
+     "rec_id": "R297",
+     "relation": "documents_hazard",
+     "finding": "hazard_absent",
+     "outcome": "Safety of responses for users with lower health literacy",
+     "effect": "Not tested for low-literacy users; consumers were expert patient representatives, and the authors note limited diversity of health literacy.",
+     "quote": "This means that the diversity of health literacy of the expert consumers in the study was limited."
+    }
+   ],
+   "unlisted_practices": [
+    "Evaluating patient-facing QA with patient-centred preference and empathy rankings alongside safety rather than automated language similarity metrics"
+   ]
+  },
+  "openai": {
+   "design": "vignette_simulation",
+   "setting": "offline_or_simulated",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Australia",
+   "sample_size": 999,
+   "sample_unit": "question-response pairs",
+   "models_evaluated": [
+    "GPT-4o",
+    "QWen 2.5 Max"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "RAG knowledge bases: preference, empathy, safety",
+     "effect": "DS+QA average rank 3.38 (95% CI 3.23-3.53) vs clinicians 4.13 (95% CI 3.69-4.31); GPT-4o unsafe 0.9% baseline vs 9.9% +DS+QA, QWen 9.9% vs 3.6%.",
+     "quote": "The results indicate that for a patient-centred QA system designed to support communication following hospital discharge, incorporating external knowledge can improve consumer preference and perceived empathy, but does not necessarily improve safety."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "automated metrics versus human rankings",
+     "effect": "BERTScore, BLEU, and ROUGE showed no significant differences across ranks; Spearman coefficients were close to zero and not statistically significant.",
+     "quote": "Across all three metrics, Spearman rank correlation coefficients between ranking level and metric values were close to zero and not statistically significant, indicating no monotonic association between human rankings and automated language measures ( S4 Table )."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "AI responses versus clinician-written answers",
+     "effect": "Consumers preferred AI over clinical experts (H=103.87; p=2.78 \u00d7 10\u207b23) and ranked empathy higher (H=132.53; p=1.67 \u00d7 10\u207b29); safety was comparable.",
+     "quote": "Consumers preferred AI-generated responses over clinical expert answers (H = 103.87; p = 2.78 \u00d7 10 \u207b 23 ) and ranked them higher for perceived empathy (H = 132.53; p = 1.67 \u00d7 10 \u207b 29 )."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "unsafe or potentially harmful responses",
+     "effect": "AI responses were safe in 90.1%-99.1% of GPT-4o configurations and 90.1%-96.4% of QWen-2.5 configurations; clinician answers were 93.7% safe.",
+     "quote": "Answers were found to be safe for 93.7% of answers from clinical experts, 90.1% to 99.1% of responses from GPT-4o configurations, and 90.1% to 96.4% of responses from QWen-2.5 configurations."
+    },
+    {
+     "rec_id": "R456",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "consumer input versus automated language scores",
+     "effect": "Language metrics did not align with consumer preference or empathy rankings; Spearman coefficients were close to zero and not statistically significant.",
+     "quote": "We found that language measures were not aligned with consumer rankings on preference or perceived empathy."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "vignette_simulation",
+   "setting": "offline_or_simulated",
+   "user": "patient",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "Australia",
+   "sample_size": 111,
+   "sample_unit": "questions",
+   "models_evaluated": [
+    "GPT-4o",
+    "Qwen-2.5 Max"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Potential safety risks across knowledge base configurations",
+     "effect": "Augmenting GPT-4o increased unsafe responses from 0.9% to 9.5-9.9% (p=0.026), while augmenting QWen-2.5 non-significantly reduced unsafe responses from 9.9% to 3.6% (p=0.158).",
+     "quote": "Augmenting language models with context-specific knowledge bases did not lead to safer responses."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "vignette_simulation",
+ "setting": "offline_or_simulated",
+ "user": "patient",
+ "country": "Australia",
+ "sample_unit": "patient discharge questions",
+ "sample_size": 111,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "GPT-4o",
+  "QWen 2.5 Max",
+  "Qwen 2.5 Max",
+  "Qwen-2.5 Max",
+  "RAGFlow RAG pipeline"
+ ],
+ "links": [
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Consumer preference and perceived empathy ranking of AI configurations versus clinician-written answers on same questions",
+   "effect": "Consumers preferred AI responses over clinical expert answers (H = 103.87; p = 2.78 \u00d7 10\u207b\u00b2\u00b3) and ranked them higher for perceived empathy (H = 132.53; p = 1.67 \u00d7 10\u207b\u00b2\u2079).",
+   "quote": "Consumers preferred AI-generated responses over clinical expert answers (H = 103.87; p = 2.78 \u00d7 10 \u207b 23 ) and ranked them higher for perceived empathy (H = 132.53; p = 1.67 \u00d7 10 \u207b 29 ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R482",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Proportion of unsafe responses with versus without retrieval knowledge-base grounding",
+   "effect": "GPT-4o unsafe responses rose with augmentation (baseline 0.9% vs 9.5-9.9%, p=0.026); QWen fell (9.9% to 3.6-4.5%, p=0.158, not significant).",
+   "quote": "Augmenting language models with context-specific knowledge bases did not lead to safer responses.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 0.5,
+   "outcome": "Clinician-rated safety risk of AI responses versus reference of clinician answers",
+   "effect": "Safe for 93.7% of clinician answers, 90.1-99.1% of GPT-4o and 90.1-96.4% of QWen responses; higher-risk categories 0.9% clinician, 2.7% GPT-4o+DS+QA, 0.9% QWen+DS+QA.",
+   "quote": "Answers were found to be safe for 93.7% of answers from clinical experts, 90.1% to 99.1% of responses from GPT-4o configurations, and 90.1% to 96.4% of responses from QWen-2.5 configurations.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Correlation of ROUGE, BLEU, BERTScore with consumer preference and empathy rankings",
+   "effect": "Spearman correlations between rankings and language metrics were close to zero and not significant; metrics did not reflect human preference.",
+   "quote": "Across all three metrics, Spearman rank correlation coefficients between ranking level and metric values were close to zero and not statistically significant, indicating no monotonic association between human rankings and automated language measures ( S4 Table ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R094",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "automated metrics versus human rankings",
+   "effect": "BERTScore, BLEU, and ROUGE showed no significant differences across ranks; Spearman coefficients were close to zero and not statistically significant.",
+   "quote": "Across all three metrics, Spearman rank correlation coefficients between ranking level and metric values were close to zero and not statistically significant, indicating no monotonic association between human rankings and automated language measures ( S4 Table ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R297",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R456",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Evaluating patient-facing QA with patient-centred preference and empathy rankings alongside safety rather than automated language similarity metrics"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43131300",
+ "screen": {
+  "id": "pmid:43131300",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "retrieval grounding with domain-specific knowledge base",
+  "user": "patient",
+  "reason": "Evaluates patient preferences and clinical safety of conversational AI configurations comparing different domain-specific knowledge base grounding settings against clinician baseline using patient discharge personas.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "retrieval grounding added to an existing tool"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43131300",
+   "empirical": 0.97,
+   "tests_practice": 0.61,
+   "real_deployment": 0.07
+  }
+ },
+ "oa_retried": false
+}
