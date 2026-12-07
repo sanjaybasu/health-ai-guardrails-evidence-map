@@ -1,0 +1,312 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 1305,
+   "sample_unit": "linked binary enrollment cycles",
+   "models_evaluated": [
+    "CatBoost",
+    "classical logistic regression (R)",
+    "18 classifiers"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Effect of excluding leaked predictors on average precision of treatment-completion models",
+     "effect": "Leakage exclusions reduced best-on-test Combined AP from 0.654 to 0.602, with significant paired declines up to -0.151 (p < 0.001).",
+     "quote": "Leakage exclusions reduced best-on-test Combined average precision (AP) from 0.654 to 0.602, with significant paired declines up to -0.151 (p < 0.001)."
+    },
+    {
+     "rec_id": "R090",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "F1 change from validation-locked decision thresholds across models",
+     "effect": "Validation-locked thresholds lifted F1 in 35/54 models (p = 0.040).",
+     "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+ 0.197 AP, p = 0.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p = 0.040)."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Combined ML models versus classical logistic regression average precision",
+     "effect": "Combined ML outperformed classical R logistic regression (+0.197 AP, p = 0.006).",
+     "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+ 0.197 AP, p = 0.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p = 0.040)."
+    }
+   ],
+   "unlisted_practices": [
+    "Independent statistical re-implementation (R) verification of ML results for exact parity",
+    "Predictor-provenance audit of cross-agency linked data",
+    "Prohibition of punitive use of predictive tools in justice settings"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 1305,
+   "sample_unit": "linked binary enrollment cycles",
+   "models_evaluated": [
+    "18 classifiers",
+    "unweighted CatBoost",
+    "classical R logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Average precision after leakage exclusions",
+     "effect": "Combined AP fell from 0.654 to 0.602; paired declines up to -0.151 (p < 0.001).",
+     "quote": "Leakage exclusions reduced best-on-test Combined average precision (AP) from 0.654 to 0.602, with significant paired declines up to -0.151 (p\u2009<\u20090.001)."
+    },
+    {
+     "rec_id": "R090",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "F1 after validation-locked thresholds",
+     "effect": "Validation-locked thresholds lifted F1 in 35/54 models (p = 0.040).",
+     "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+\u20090.197 AP, p\u2009=\u20090.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p\u2009=\u20090.040)."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_absent",
+     "outcome": "Calibration of final CatBoost model",
+     "effect": "Unweighted CatBoost passed calibration tests (Brier 0.0914).",
+     "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+\u20090.197 AP, p\u2009=\u20090.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p\u2009=\u20090.040)."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Candidate-versus-comparator model performance",
+     "effect": "0/51 comparators beat final winners; Combined ML outperformed classical R logistic regression (+0.197 AP, p = 0.006).",
+     "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+\u20090.197 AP, p\u2009=\u20090.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p\u2009=\u20090.040)."
+    }
+   ],
+   "unlisted_practices": [
+    "independent R statistical verification of benchmark parity"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 1305,
+   "sample_unit": "enrollment cycles",
+   "models_evaluated": [
+    "CatBoost",
+    "logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "overestimated performance from predictor leakage",
+     "effect": "leakage exclusions reduced best-on-test Combined average precision from 0.654 to 0.602, with significant paired declines up to -0.151 (p < 0.001)",
+     "quote": "Leakage exclusions reduced best-on-test Combined average precision (AP) from 0.654 to 0.602, with significant paired declines up to -0.151 (p\u2009<\u20090.001)."
+    }
+   ],
+   "unlisted_practices": [
+    "validation-locked decision threshold selection"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "linked binary enrollment cycles",
+ "sample_size": 1305,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "18 classifiers",
+  "CatBoost",
+  "classical R logistic regression",
+  "classical logistic regression (R)",
+  "logistic regression",
+  "unweighted CatBoost"
+ ],
+ "links": [
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of excluding leaked predictors on average precision of treatment-completion models",
+   "effect": "Leakage exclusions reduced best-on-test Combined AP from 0.654 to 0.602, with significant paired declines up to -0.151 (p < 0.001).",
+   "quote": "Leakage exclusions reduced best-on-test Combined average precision (AP) from 0.654 to 0.602, with significant paired declines up to -0.151 (p < 0.001).",
+   "linked_by": [
+    "claude",
+    "gemini"
+   ]
+  },
+  {
+   "rec_id": "R090",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "F1 change from validation-locked decision thresholds across models",
+   "effect": "Validation-locked thresholds lifted F1 in 35/54 models (p = 0.040).",
+   "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+ 0.197 AP, p = 0.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p = 0.040).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Combined ML models versus classical logistic regression average precision",
+   "effect": "Combined ML outperformed classical R logistic regression (+0.197 AP, p = 0.006).",
+   "quote": "Independent R verification confirmed 162/162 exact parity (2.22e-16), 0/51 comparators beating final winners, Combined ML outperforming classical R logistic regression (+ 0.197 AP, p = 0.006), unweighted CatBoost passing calibration tests (Brier 0.0914), and validation-locked thresholds lifting F1 in 35/54 models (p = 0.040).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 0.67,
+   "outcome": "Average precision after leakage exclusions",
+   "effect": "Combined AP fell from 0.654 to 0.602; paired declines up to -0.151 (p < 0.001).",
+   "quote": "Leakage exclusions reduced best-on-test Combined average precision (AP) from 0.654 to 0.602, with significant paired declines up to -0.151 (p\u2009<\u20090.001).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.67,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Independent statistical re-implementation (R) verification of ML results for exact parity",
+  "Predictor-provenance audit of cross-agency linked data",
+  "Prohibition of punitive use of predictive tools in justice settings",
+  "independent R statistical verification of benchmark parity",
+  "validation-locked decision threshold selection"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1383745",
+ "screen": {
+  "id": "epmc:PPR1383745",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "predictor provenance auditing and leakage control",
+  "user": "none",
+  "reason": "The study empirically tests the effect of pre-deployment safety practices (leakage control feature policies, predictor provenance audit, calibration assessment, and threshold selection under the TRACE-JH framework) on predictive models for behavioral health treatment completion.",
+  "jev": {
+   "id": "epmc:PPR1383745",
+   "empirical": 0.94,
+   "tests_practice": 0.9,
+   "real_deployment": 0.33
+  }
+ },
+ "oa_retried": false
+}

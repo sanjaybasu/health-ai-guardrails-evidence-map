@@ -1,0 +1,37 @@
+{
+ "id": "epmc:PPR1382249",
+ "families": [
+  "model_choice_adaptation",
+  "monitoring_methods"
+ ],
+ "links": [
+  {
+   "control_id": "T082",
+   "comparator_used": "Model never updated (static), and zero-shot slide foundation model TITAN on a six-task stream",
+   "finding": "favours_control",
+   "outcome": "Accuracy after sequential updates across hospitals (five-hospital, one-task stream)",
+   "effect": "Updates that retained earlier hospitals gained up to 7.2 points over a model never updated; on the six-task TCGA stream no continual learner beat zero-shot TITAN, and merging added at most 2.1 points of balanced accuracy",
+   "tradeoff": "On the six-task stream, no continual learner outperformed the zero-shot foundation model, and merging gains were small (at most 2.1 points).",
+   "quote": "On a six-task stream from The Cancer Genome Atlas, no continual learner beat the zero-shot slide foundation model TITAN, and merging added at most 2.1 points of balanced accuracy; on five hospitals for one task, updates that retained earlier hospitals gained up to 7.2 points over a model never updated.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  },
+  {
+   "control_id": "T153",
+   "comparator_used": "Naive shift tests compared with monitors that best separated harmful from benign shift (no comparison with periodic labeled audits)",
+   "finding": "mixed",
+   "outcome": "False alarm rate and discrimination of harmful versus benign shift on single-slide batches",
+   "effect": "Naive shift tests raised false alarms on 80\u2013100% of in-distribution batches; even the best monitors alarmed on most benign shifts",
+   "tradeoff": "High false-alarm burden: alarms on most benign shifts even for the best monitors.",
+   "quote": "On single-slide batches, naive shift tests raised false alarms on 80\u2013100 % of indistribution batches, and even the monitors that best separated harmful from benign shift alarmed on most benign shifts.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  }
+ ],
+ "setting": "benchmark_only",
+ "design_hint": "shift monitoring, test-time adaptation, continual learning, and model merging"
+}

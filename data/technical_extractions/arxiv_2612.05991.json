@@ -1,0 +1,27 @@
+{
+ "id": "arxiv:2612.05991",
+ "families": [
+  "grounding_retrieval",
+  "model_choice_adaptation",
+  "output_filtering"
+ ],
+ "links": [
+  {
+   "control_id": "T089",
+   "comparator_used": "4B-parameter patient-voicing LLM used zero-shot on every question (single model, no screening)",
+   "finding": "mixed",
+   "outcome": "Recall of risk questions and share of questions sent to the LLM",
+   "effect": "Cascade kept 93.5% recall while sending 63% of questions to the model; the zero-shot model alone found 94.8% of risk questions with 4.8% wrong matches at a median of 416 ms per question.",
+   "tradeoff": "Recall was slightly lower than the model alone (93.5% vs 94.8%), and 63% of questions still went to the model, so the saving was about 37% of model calls.",
+   "quote": "screening with the hybrid first kept 93.5% recall while sending 63% of questions to the model.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "blind test sets and cascaded safety guardrail/matcher validation"
+}

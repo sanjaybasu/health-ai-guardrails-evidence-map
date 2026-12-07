@@ -1,0 +1,304 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": null,
+   "sample_unit": "ICU admissions (approx. 58,000 MIMIC-IV development; approx. 32,000 eICU external validation)",
+   "models_evaluated": [
+    "XGBoost",
+    "multinomial logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Distributional accuracy (RPS) after local recalibration versus transport without refitting",
+     "effect": "Transport without refitting declined modestly (\u0394RPS \u2264 0.02); local recalibration restored distributional accuracy; external RPS 0.15, calibration slope after recalibration 1.02 (intercept -0.03).",
+     "quote": "Performance declined modestly when the model was transported without refitting (\u0394RPS \u2264 0.02), but local recalibration restored distributional accuracy, consistent with prior observations that transportability often requires site specific calibration."
+    },
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "External validation performance on a different multisite database versus internal validation",
+     "effect": "Internal RPS 0.13 (95% CI 0.12-0.14) versus external RPS 0.15 (95% CI 0.14-0.16); prolonged-stay discrimination lower in eICU than MIMIC-IV.",
+     "quote": "External validation yielded an RPS of 0.15 (95 % CI 0.14 - 0.16); calibration slope after simple recalibration was 1.02 (intercept -0.03) and ICI indicated good overall agreement."
+    }
+   ],
+   "unlisted_practices": [
+    "Using ranked probability score (order-respecting proper scoring rule) to evaluate probabilistic ICU discharge forecasts"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "not reported",
+   "sample_size": 90000,
+   "sample_unit": "adult ICU admissions",
+   "models_evaluated": [
+    "XGBoost gradient-boosted decision trees",
+    "baseline multinomial logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "External validation performance and calibration",
+     "effect": "External RPS 0.15 (95\u202f%\u202fCI\u202f0.14 - 0.16); recalibrated slope 1.02, intercept -0.03; ICI good.",
+     "quote": "External validation yielded an RPS of 0.15 (95\u202f%\u202fCI\u202f0.14 - 0.16); calibration slope after simple recalibration was 1.02 (intercept\u202f-0.03) and ICI indicated good overall agreement."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Internal RPS versus baseline logistic",
+     "effect": "XGBoost RPS 0.13 (95\u202f%\u202fCI\u202f0.12 - 0.14) vs baseline multinomial logistic regression 0.22.",
+     "quote": "In internal validation the model achieved an RPS of 0.13 (95\u202f%\u202fCI\u202f0.12 - 0.14), compared with 0.22 for a baseline multinomial logistic regression, and log\u2011loss/Brier scores of 0.58/0.19 respectively."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Local recalibration after transport",
+     "effect": "Transport without refitting declined \u0394RPS\u202f\u2264\u202f0.02; local recalibration restored distributional accuracy.",
+     "quote": "Performance declined modestly when the model was transported without refitting (\u0394RPS\u202f\u2264\u202f0.02), but local recalibration restored distributional accuracy, consistent with prior observations that transportability often requires site specific calibration."
+    },
+    {
+     "rec_id": "R546",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Transportability across databases",
+     "effect": "Prolonged-stay discrimination was lower in eICU CRD than MIMIC IV; death discrimination remained strong.",
+     "quote": "Discrimination for prolonged stay (\u226514\u202fdays) was lower in eICU CRD than in MIMIC IV, whereas discrimination for in hospital death remained strong, reflecting differences in case mix and outcome prevalence across settings."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 90000,
+   "sample_unit": "admissions",
+   "models_evaluated": [
+    "XGBoost",
+    "multinomial logistic regression"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "distributional accuracy after local recalibration",
+     "effect": "Without refitting \u0394RPS declined \u2264 0.02, but local recalibration restored distributional accuracy (calibration slope 1.02, intercept -0.03).",
+     "quote": "Performance declined modestly when the model was transported without refitting (\u0394RPS\u202f\u2264\u202f0.02), but local recalibration restored distributional accuracy, consistent with prior observations that transportability often requires site specific calibration."
+    },
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "external discrimination for prolonged stay and mortality",
+     "effect": "Discrimination for prolonged stay (\u226514 days) was lower in eICU CRD than in MIMIC IV, whereas discrimination for in-hospital death remained strong.",
+     "quote": "Discrimination for prolonged stay (\u226514\u202fdays) was lower in eICU CRD than in MIMIC IV, whereas discrimination for in hospital death remained strong, reflecting differences in case mix and outcome prevalence across settings."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "retrospective_replay_with_raters",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "ICU admissions (approx. 58,000 MIMIC-IV development; approx. 32,000 eICU external validation)",
+ "sample_size": 90000,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "XGBoost",
+  "XGBoost gradient-boosted decision trees",
+  "baseline multinomial logistic regression",
+  "multinomial logistic regression"
+ ],
+ "links": [
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Distributional accuracy (RPS) after local recalibration versus transport without refitting",
+   "effect": "Transport without refitting declined modestly (\u0394RPS \u2264 0.02); local recalibration restored distributional accuracy; external RPS 0.15, calibration slope after recalibration 1.02 (intercept -0.03).",
+   "quote": "Performance declined modestly when the model was transported without refitting (\u0394RPS \u2264 0.02), but local recalibration restored distributional accuracy, consistent with prior observations that transportability often requires site specific calibration.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "External validation performance on a different multisite database versus internal validation",
+   "effect": "Internal RPS 0.13 (95% CI 0.12-0.14) versus external RPS 0.15 (95% CI 0.14-0.16); prolonged-stay discrimination lower in eICU than MIMIC-IV.",
+   "quote": "External validation yielded an RPS of 0.15 (95 % CI 0.14 - 0.16); calibration slope after simple recalibration was 1.02 (intercept -0.03) and ICI indicated good overall agreement.",
+   "linked_by": [
+    "claude",
+    "gemini"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "External validation performance and calibration",
+   "effect": "External RPS 0.15 (95\u202f%\u202fCI\u202f0.14 - 0.16); recalibrated slope 1.02, intercept -0.03; ICI good.",
+   "quote": "External validation yielded an RPS of 0.15 (95\u202f%\u202fCI\u202f0.14 - 0.16); calibration slope after simple recalibration was 1.02 (intercept\u202f-0.03) and ICI indicated good overall agreement.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Internal RPS versus baseline logistic",
+   "effect": "XGBoost RPS 0.13 (95\u202f%\u202fCI\u202f0.12 - 0.14) vs baseline multinomial logistic regression 0.22.",
+   "quote": "In internal validation the model achieved an RPS of 0.13 (95\u202f%\u202fCI\u202f0.12 - 0.14), compared with 0.22 for a baseline multinomial logistic regression, and log\u2011loss/Brier scores of 0.58/0.19 respectively.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R546",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Transportability across databases",
+   "effect": "Prolonged-stay discrimination was lower in eICU CRD than MIMIC IV; death discrimination remained strong.",
+   "quote": "Discrimination for prolonged stay (\u226514\u202fdays) was lower in eICU CRD than in MIMIC IV, whereas discrimination for in hospital death remained strong, reflecting differences in case mix and outcome prevalence across settings.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [],
+ "agreement": {
+  "design": 0.33,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Using ranked probability score (order-respecting proper scoring rule) to evaluate probabilistic ICU discharge forecasts"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1385024",
+ "screen": {
+  "id": "epmc:PPR1385024",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local recalibration",
+  "user": "none",
+  "reason": "The study evaluates a multi-day ICU discharge predictive risk model with external validation across databases and explicitly tests local recalibration as a deployment practice to restore distributional accuracy across sites.",
+  "jev": {
+   "id": "epmc:PPR1385024",
+   "empirical": 0.96,
+   "tests_practice": 0.85,
+   "real_deployment": 0.06
+  }
+ },
+ "oa_retried": false
+}

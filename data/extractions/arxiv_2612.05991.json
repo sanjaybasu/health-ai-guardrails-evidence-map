@@ -1,0 +1,393 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "patient",
+   "technology": [
+    "generative_llm",
+    "any_ai"
+   ],
+   "country": "unspecified",
+   "sample_size": 512,
+   "sample_unit": "doctor questions (blind test set, split into tuning and test halves)",
+   "models_evaluated": [
+    "Rapport hybrid matcher (keyword tags + 33M-parameter sentence encoder)",
+    "keyword tags",
+    "BM25",
+    "five small sentence encoders",
+    "4B-parameter patient-voicing LLM (zero-shot)"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Risk-question recall on blind test set versus other-writer test sets",
+     "effect": "Deployed rules found 58.9% and 47.5% of risk questions on two other-writer test sets; zero-shot model 87.7% and 91.5%. First writer's test set flattered the component.",
+     "quote": "On two further test sets written by other local models, the deployed rules found 58.9% and 47.5% of risk questions and the zero-shot model 87.7% and 91.5%: the first writer's test set flattered the component."
+    },
+    {
+     "rec_id": "R243",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Recall of risk questions and wrong matches on non-risk questions across matchers",
+     "effect": "Keyword tags found 35.1% of risk questions; hybrid 72.7% with 15.2% wrong matches; zero-shot 4B model 94.8% recall with 4.8% wrong matches.",
+     "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Building test oracle from specification by an independent writer rather than from code",
+     "effect": "Blind test set of 512 questions written by a writer who never saw matching rules; bug fixes based on single wordings had missed risk questions (4 of 8 bugs, all 3 major, were matching faults).",
+     "quote": "We built the test oracle from the specification instead of the code: a blind test set of 512 doctor questions over four cases written from what each memory means by a writer that never saw the matching rules, split by checksum into tuning and test halves."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Effect of cut-off versus encoder choice using threshold-free AUROC",
+     "effect": "Five small encoders and BM25 had overlapping AUROC 0.86-0.91 for risk; the cut-off, not encoder choice, was the bottleneck.",
+     "quote": "Five small encoders and BM25 gave overlapping threshold-free results (AUROC 0.86-0.91 for risk), so the encoder choice was not the bottleneck; the cut-off was."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Comparison of keyword tags, hybrid, encoders, BM25 and zero-shot LLM on same test set",
+     "effect": "Zero-shot 4B model found 94.8% of risk questions with 4.8% wrong matches versus hybrid 72.7% and 15.2%; cascade kept 93.5% recall sending 63% of questions to the model.",
+     "quote": "The 4-billion-parameter model that voices the patient, used zero-shot, found 94.8% of risk questions with 4.8% wrong matches, at a median of 416 ms per question; screening with the hybrid first kept 93.5% recall while sending 63% of questions to the model."
+    }
+   ],
+   "unlisted_practices": [
+    "Cascade screening with cheap matcher before LLM to preserve recall while reducing LLM calls",
+    "Splitting test set by checksum into tuning and test halves to avoid overfitted cut-offs",
+    "Publishing machine-checked trace of reported numbers to committed results"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "world_model_simulation"
+   ],
+   "country": "not reported",
+   "sample_size": 512,
+   "sample_unit": "doctor questions",
+   "models_evaluated": [
+    "keyword tags",
+    "deployed hybrid of tags and a 33-million-parameter sentence encoder",
+    "five small encoders",
+    "BM25",
+    "zero-shot 4-billion-parameter model that voices the patient",
+    "hybrid-first cascade"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "performance on further test sets",
+     "effect": "Deployed rules found 58.9% and 47.5% of risk questions; zero-shot model found 87.7% and 91.5%.",
+     "quote": "On two further test sets written by other local models, the deployed rules found 58.9% and 47.5% of risk questions and the zero-shot model 87.7% and 91.5%: the first writer's test set flattered the component."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "cut-off bottleneck",
+     "effect": "Five small encoders and BM25 had AUROC 0.86-0.91 for risk; the cut-off was the bottleneck.",
+     "quote": "Five small encoders and BM25 gave overlapping threshold-free results (AUROC 0.86-0.91 for risk), so the encoder choice was not the bottleneck; the cut-off was."
+    },
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "risk-question detection under varied wordings",
+     "effect": "Keyword tags found 35.1% of risk questions; deployed hybrid found 72.7% and wrongly matched 15.2% of non-risk questions.",
+     "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "alternative model and cascade performance",
+     "effect": "Zero-shot 4B model found 94.8% of risk questions with 4.8% wrong matches; cascade kept 93.5% recall sending 63% to the model.",
+     "quote": "The 4-billion-parameter model that voices the patient, used zero-shot, found 94.8% of risk questions with 4.8% wrong matches, at a median of 416 ms per question; screening with the hybrid first kept 93.5% recall while sending 63% of questions to the model."
+    },
+    {
+     "rec_id": "R243",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "missed suicide-risk questions",
+     "effect": "Keyword tags found 35.1% of risk questions; deployed hybrid found 72.7% and wrongly matched 15.2% of non-risk questions.",
+     "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "not reported",
+   "sample_size": 512,
+   "sample_unit": "questions",
+   "models_evaluated": [
+    "4-billion-parameter model",
+    "33M parameter sentence encoder",
+    "BM25"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "recall of risk questions across different test sets",
+     "effect": "deployed rules found 58.9% and 47.5% of risk questions on two further test sets vs original set, and zero-shot model found 87.7% and 91.5%",
+     "quote": "On two further test sets written by other local models, the deployed rules found 58.9% and 47.5% of risk questions and the zero-shot model 87.7% and 91.5%: the first writer's test set flattered the component."
+    }
+   ],
+   "unlisted_practices": [
+    "Cascaded screening using a lightweight hybrid matcher before an LLM to preserve recall while reducing inference latency",
+    "Deriving benchmark test sets from specifications using multiple independent human or model writers"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "benchmark_only",
+ "user": "clinician_or_staff",
+ "country": "not reported",
+ "sample_unit": "doctor questions (blind test set, split into tuning and test halves)",
+ "sample_size": 512,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "33M parameter sentence encoder",
+  "4-billion-parameter model",
+  "4B-parameter patient-voicing LLM (zero-shot)",
+  "BM25",
+  "Rapport hybrid matcher (keyword tags + 33M-parameter sentence encoder)",
+  "deployed hybrid of tags and a 33-million-parameter sentence encoder",
+  "five small encoders",
+  "five small sentence encoders",
+  "hybrid-first cascade",
+  "keyword tags",
+  "zero-shot 4-billion-parameter model that voices the patient"
+ ],
+ "links": [
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of cut-off versus encoder choice using threshold-free AUROC",
+   "effect": "Five small encoders and BM25 had overlapping AUROC 0.86-0.91 for risk; the cut-off, not encoder choice, was the bottleneck.",
+   "quote": "Five small encoders and BM25 gave overlapping threshold-free results (AUROC 0.86-0.91 for risk), so the encoder choice was not the bottleneck; the cut-off was.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Comparison of keyword tags, hybrid, encoders, BM25 and zero-shot LLM on same test set",
+   "effect": "Zero-shot 4B model found 94.8% of risk questions with 4.8% wrong matches versus hybrid 72.7% and 15.2%; cascade kept 93.5% recall sending 63% of questions to the model.",
+   "quote": "The 4-billion-parameter model that voices the patient, used zero-shot, found 94.8% of risk questions with 4.8% wrong matches, at a median of 416 ms per question; screening with the hybrid first kept 93.5% recall while sending 63% of questions to the model.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "performance on further test sets",
+   "effect": "Deployed rules found 58.9% and 47.5% of risk questions; zero-shot model found 87.7% and 91.5%.",
+   "quote": "On two further test sets written by other local models, the deployed rules found 58.9% and 47.5% of risk questions and the zero-shot model 87.7% and 91.5%: the first writer's test set flattered the component.",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Risk-question recall on blind test set versus other-writer test sets",
+   "effect": "Deployed rules found 58.9% and 47.5% of risk questions on two other-writer test sets; zero-shot model 87.7% and 91.5%. First writer's test set flattered the component.",
+   "quote": "On two further test sets written by other local models, the deployed rules found 58.9% and 47.5% of risk questions and the zero-shot model 87.7% and 91.5%: the first writer's test set flattered the component.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R243",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Recall of risk questions and wrong matches on non-risk questions across matchers",
+   "effect": "Keyword tags found 35.1% of risk questions; hybrid 72.7% with 15.2% wrong matches; zero-shot 4B model 94.8% recall with 4.8% wrong matches.",
+   "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "risk-question detection under varied wordings",
+   "effect": "Keyword tags found 35.1% of risk questions; deployed hybrid found 72.7% and wrongly matched 15.2% of non-risk questions.",
+   "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R243",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "missed suicide-risk questions",
+   "effect": "Keyword tags found 35.1% of risk questions; deployed hybrid found 72.7% and wrongly matched 15.2% of non-risk questions.",
+   "quote": "On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R093",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 1.0,
+  "setting": 1.0,
+  "user": 0.67,
+  "country": 0.67,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Cascade screening with cheap matcher before LLM to preserve recall while reducing LLM calls",
+  "Cascaded screening using a lightweight hybrid matcher before an LLM to preserve recall while reducing inference latency",
+  "Deriving benchmark test sets from specifications using multiple independent human or model writers",
+  "Publishing machine-checked trace of reported numbers to committed results",
+  "Splitting test set by checksum into tuning and test halves to avoid overfitted cut-offs"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "arxiv:2612.05991",
+ "screen": {
+  "id": "arxiv:2612.05991",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm",
+   "world_model_simulation"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "blind test sets and cascaded safety guardrail/matcher validation",
+  "user": "clinician_or_staff",
+  "reason": "Evaluates testing strategies and cascading guardrail architectures for a safety-critical matching component (detecting suicide risk disclosure triggers) in an LLM-based simulated patient used for medical training.",
+  "jev": {
+   "id": "arxiv:2612.05991",
+   "empirical": 0.93,
+   "tests_practice": 0.83,
+   "real_deployment": 0.16
+  }
+ },
+ "oa_retried": false
+}

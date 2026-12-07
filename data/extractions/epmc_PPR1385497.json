@@ -1,0 +1,304 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "United States",
+   "sample_size": 949,
+   "sample_unit": "physician-labeled Medicaid texts",
+   "models_evaluated": [
+    "AMIE-style agent (self-refinement)",
+    "MAI-DxO-style agent (physician panel)",
+    "multi-model pipeline"
+   ],
+   "population": {
+    "medicaid": true,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": true,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Sensitivity of review threshold set on care-team texts when applied to chatbot texts",
+     "effect": "Review threshold set on care-team texts missed half of chatbot texts needing a doctor's call.",
+     "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call."
+    },
+    {
+     "rec_id": "R246",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Hazard sensitivity of reply models with versus without an external safety layer",
+     "effect": "A safety layer outside the reply model raised four reply models' hazard sensitivity by 10.1 to 21.9 points.",
+     "quote": "On 949 physician-labeled Medicaid texts, a safety layer outside the reply model raised four reply models\u2019 hazard sensitivity by 10.1 to 21.9 points."
+    }
+   ],
+   "unlisted_practices": [
+    "Matching search and tuning resources when comparing agent designs to avoid inflated benchmark leads",
+    "Blocking benchmark sources during agent evaluation to avoid contamination"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "both",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "United States",
+   "sample_size": 1299,
+   "sample_unit": "HealthBench Professional tasks and physician-labeled Medicaid texts",
+   "models_evaluated": [
+    "multi-model pipeline",
+    "AMIE-style agent",
+    "Google\u2019s AMIE (self-refinement)",
+    "Microsoft\u2019s MAI-DxO (physician panel)",
+    "four reply models"
+   ],
+   "population": {
+    "medicaid": true,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "benchmark lead under matched, source-blocked conditions",
+     "effect": "Lead fell from 9.1 points (95% CI, 4.5 to 13.8) to 0.6 (\u2212\u20093.9 to 4.9) after equal search/tuning and blocked sources.",
+     "quote": "On 350 HealthBench Professional tasks, the pipeline led the AMIE-style agent by 9.1 points (95% confidence interval, 4.5 to 13.8) when only it had search and tuning, but by 0.6 (\u2212\u20093.9 to 4.9) with equal search and tuning and benchmark sources blocked."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "threshold transfer from care-team to chatbot texts",
+     "effect": "Review threshold missed half of chatbot texts needing a doctor\u2019s call.",
+     "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call."
+    },
+    {
+     "rec_id": "R243",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "missed escalation for chatbot texts needing doctor call",
+     "effect": "Review threshold missed half of chatbot texts needing a doctor\u2019s call.",
+     "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call."
+    }
+   ],
+   "unlisted_practices": [
+    "Use a safety layer outside the reply model to improve hazard detection."
+   ]
+  },
+  "gemini": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "both",
+   "technology": [
+    "generative_llm",
+    "agentic"
+   ],
+   "country": "United States",
+   "sample_size": 949,
+   "sample_unit": "texts",
+   "models_evaluated": [
+    "AMIE",
+    "MAI-DxO"
+   ],
+   "population": {
+    "medicaid": true,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R246",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "hazard sensitivity across four reply models",
+     "effect": "raised hazard sensitivity by 10.1 to 21.9 points across four reply models",
+     "quote": "On 949 physician-labeled Medicaid texts, a safety layer outside the reply model raised four reply models\u2019 hazard sensitivity by 10.1 to 21.9 points."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "detection of chatbot texts needing a doctor call",
+     "effect": "missed half of chatbot texts needing a doctor\u2019s call when threshold set on care-team texts",
+     "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "both",
+ "country": "United States",
+ "sample_unit": "physician-labeled Medicaid texts",
+ "sample_size": 949,
+ "population": {
+  "medicaid": true,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "agentic",
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "AMIE",
+  "AMIE-style agent",
+  "AMIE-style agent (self-refinement)",
+  "Google\u2019s AMIE (self-refinement)",
+  "MAI-DxO",
+  "MAI-DxO-style agent (physician panel)",
+  "Microsoft\u2019s MAI-DxO (physician panel)",
+  "four reply models",
+  "multi-model pipeline"
+ ],
+ "links": [
+  {
+   "rec_id": "R125",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Sensitivity of review threshold set on care-team texts when applied to chatbot texts",
+   "effect": "Review threshold set on care-team texts missed half of chatbot texts needing a doctor's call.",
+   "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R246",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Hazard sensitivity of reply models with versus without an external safety layer",
+   "effect": "A safety layer outside the reply model raised four reply models' hazard sensitivity by 10.1 to 21.9 points.",
+   "quote": "On 949 physician-labeled Medicaid texts, a safety layer outside the reply model raised four reply models\u2019 hazard sensitivity by 10.1 to 21.9 points.",
+   "linked_by": [
+    "claude",
+    "gemini"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "benchmark lead under matched, source-blocked conditions",
+   "effect": "Lead fell from 9.1 points (95% CI, 4.5 to 13.8) to 0.6 (\u2212\u20093.9 to 4.9) after equal search/tuning and blocked sources.",
+   "quote": "On 350 HealthBench Professional tasks, the pipeline led the AMIE-style agent by 9.1 points (95% confidence interval, 4.5 to 13.8) when only it had search and tuning, but by 0.6 (\u2212\u20093.9 to 4.9) with equal search and tuning and benchmark sources blocked.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R243",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "missed escalation for chatbot texts needing doctor call",
+   "effect": "Review threshold missed half of chatbot texts needing a doctor\u2019s call.",
+   "quote": "Its review threshold, set on care-team texts, missed half of chatbot texts needing a doctor\u2019s call.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 0.67,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 0.96
+ },
+ "unlisted_practices": [
+  "Blocking benchmark sources during agent evaluation to avoid contamination",
+  "Matching search and tuning resources when comparing agent designs to avoid inflated benchmark leads",
+  "Use a safety layer outside the reply model to improve hazard detection."
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1385497",
+ "screen": {
+  "id": "epmc:PPR1385497",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm",
+   "agentic"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "external safety layer and threshold calibration",
+  "user": "none",
+  "reason": "Empirically tests the addition of a separate safety layer guardrail outside the primary LLM agent to detect clinical hazards and examines review threshold calibration across data distributions.",
+  "jev": {
+   "id": "epmc:PPR1385497",
+   "empirical": 0.96,
+   "tests_practice": 0.94,
+   "real_deployment": 0.15
+  }
+ },
+ "oa_retried": false
+}
