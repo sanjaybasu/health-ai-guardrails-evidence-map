@@ -1,0 +1,320 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 31142,
+   "sample_unit": "ICU stays",
+   "models_evaluated": [
+    "logistic regression",
+    "XGBoost",
+    "multilayer perceptron"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": true,
+    "rural": false,
+    "older_adults": true,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Subgroup calibration error (ECE) by ethnicity despite strong overall discrimination",
+     "effect": "Asian and Hispanic patients experience 3--4 times higher ECE than White patients across all model families",
+     "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families."
+    },
+    {
+     "rec_id": "R323",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Effect of post-hoc recalibration on aggregate and subgroup calibration gaps",
+     "effect": "Recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups",
+     "quote": "Second, standard post-hoc recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups."
+    },
+    {
+     "rec_id": "R320",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Demographic differences in deferral rates under selective prediction",
+     "effect": "Patients aged 80+ deferred at rates approximately 50% higher than younger cohorts; deferral rates vary across ethnic groups",
+     "quote": "Third, selective prediction---wherein the model defers high-uncertainty cases to clinician review---introduces its own demographic bias: elderly patients (80+) are deferred at rates approximately 50% higher than younger cohorts, and deferral rates vary meaningfully across ethnic groups."
+    }
+   ],
+   "unlisted_practices": [
+    "Selective prediction/deferral policies with fairness audit of abstention rates",
+    "Linking better calibration quality to more equitable deferral patterns"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "not reported",
+   "sample_size": 31142,
+   "sample_unit": "ICU stays",
+   "models_evaluated": [
+    "logistic regression",
+    "XGBoost",
+    "multilayer perceptron"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": true,
+    "rural": false,
+    "older_adults": true,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "subgroup calibration disparities",
+     "effect": "Asian and Hispanic patients had 3--4\\( \\times \\) higher ECE than White patients across all model families.",
+     "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families."
+    },
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "hidden subgroup reliability gaps",
+     "effect": "Aggregate discrimination metrics concealed reliability disparities that could lead to inequitable care.",
+     "quote": "These findings demonstrate that aggregate discrimination metrics conceal reliability disparities that could lead to inequitable care, and underscore the need for subgroup-aware calibration audits and fairness-conscious deferral policies as standard components of clinical ML evaluation."
+    },
+    {
+     "rec_id": "R323",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "recalibration effects on subgroup gaps",
+     "effect": "Post-hoc recalibration reduced aggregate calibration error but did not uniformly close subgroup gaps; primarily benefited well-represented groups.",
+     "quote": "Second, standard post-hoc recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups."
+    },
+    {
+     "rec_id": "R325",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "selective prediction deferral bias",
+     "effect": "Elderly patients (80+) deferred approximately 50% higher than younger cohorts; deferral rates varied across ethnic groups.",
+     "quote": "Third, selective prediction---wherein the model defers high-uncertainty cases to clinician review---introduces its own demographic bias: elderly patients (80+) are deferred at rates approximately 50% higher than younger cohorts, and deferral rates vary meaningfully across ethnic groups."
+    }
+   ],
+   "unlisted_practices": [
+    "selective prediction deferring high-uncertainty cases to clinician review"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 31142,
+   "sample_unit": "ICU stays",
+   "models_evaluated": [
+    "logistic regression",
+    "gradient boosted trees (XGBoost)",
+    "multilayer perceptron"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "calibration disparities masked by aggregate discrimination metrics",
+     "effect": "Asian and Hispanic patients experienced 3-4x higher Expected Calibration Error than White patients across all model families despite strong overall discrimination",
+     "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families."
+    },
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "subgroup calibration disparities across ethnic groups",
+     "effect": "Asian and Hispanic patients experienced 3-4x higher Expected Calibration Error than White patients across all model families despite strong overall discrimination",
+     "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families."
+    }
+   ],
+   "unlisted_practices": [
+    "selective prediction (deferral of high-uncertainty predictions to clinician review)",
+    "post-hoc recalibration (temperature scaling, Platt scaling, isotonic regression)"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "ICU stays",
+ "sample_size": 31142,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": true,
+  "rural": false,
+  "older_adults": true,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "XGBoost",
+  "gradient boosted trees (XGBoost)",
+  "logistic regression",
+  "multilayer perceptron"
+ ],
+ "links": [
+  {
+   "rec_id": "R311",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Subgroup calibration error (ECE) by ethnicity despite strong overall discrimination",
+   "effect": "Asian and Hispanic patients experience 3--4 times higher ECE than White patients across all model families",
+   "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R323",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of post-hoc recalibration on aggregate and subgroup calibration gaps",
+   "effect": "Recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups",
+   "quote": "Second, standard post-hoc recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "subgroup calibration disparities",
+   "effect": "Asian and Hispanic patients had 3--4\\( \\times \\) higher ECE than White patients across all model families.",
+   "quote": "First, models that achieve strong overall discrimination exhibit substantial calibration disparities across ethnic groups: Asian and Hispanic patients experience 3--4\\( \\times \\) higher Expected Calibration Error (ECE) than White patients across all model families.",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R325",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "selective prediction deferral bias",
+   "effect": "Elderly patients (80+) deferred approximately 50% higher than younger cohorts; deferral rates varied across ethnic groups.",
+   "quote": "Third, selective prediction---wherein the model defers high-uncertainty cases to clinician review---introduces its own demographic bias: elderly patients (80+) are deferred at rates approximately 50% higher than younger cohorts, and deferral rates vary meaningfully across ethnic groups.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R320",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 1.0,
+  "setting": 0.67,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 1.0,
+  "sample_size": 1.0,
+  "population": 0.93
+ },
+ "unlisted_practices": [
+  "Linking better calibration quality to more equitable deferral patterns",
+  "Selective prediction/deferral policies with fairness audit of abstention rates",
+  "post-hoc recalibration (temperature scaling, Platt scaling, isotonic regression)",
+  "selective prediction (deferral of high-uncertainty predictions to clinician review)",
+  "selective prediction deferring high-uncertainty cases to clinician review"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1389303",
+ "screen": {
+  "id": "epmc:PPR1389303",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "post-hoc recalibration and selective prediction / deferral to clinician review",
+  "user": "clinician_or_staff",
+  "reason": "Evaluates the impact of post-hoc recalibration methods and selective prediction/deferral mechanisms across demographic subgroups using MIMIC-IV data.",
+  "jev": {
+   "id": "epmc:PPR1389303",
+   "empirical": 0.96,
+   "tests_practice": 0.95,
+   "real_deployment": 0.05
+  }
+ },
+ "oa_retried": false
+}

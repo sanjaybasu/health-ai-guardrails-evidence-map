@@ -1,0 +1,296 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "cross_sectional_or_descriptive",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 22913,
+   "sample_unit": "adults",
+   "models_evaluated": [
+    "stacked ML ensemble (15-feature and 11-feature configurations)",
+    "Friedewald equation",
+    "Sampson/NIH equation",
+    "Martin/Hopkins equation",
+    "refitted equation forms"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Agreement (MAE) of ML versus established LDL-C equations on same held-out data",
+     "effect": "15-feature ML MAE 9.84 mg/dL vs Martin/Hopkins 10.67, Sampson/NIH 11.30, Friedewald 13.54; after local refitting, best equation 10.51 vs ML 10.14 (difference -0.37 mg/dL).",
+     "quote": "Local refitting reduced ML's apparent agreement advantage, with a larger reduction for Friedewald than for the published modern equations."
+    },
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Performance across subgroups and triglyceride strata",
+     "effect": "ML difference persisted at triglycerides \u2265200 mg/dL (-0.46 mg/dL) and in likely nonfasting samples (-0.89 mg/dL) but not at lower triglycerides; subgroup differences did not establish equity.",
+     "quote": "Subgroup differences were influenced by triglyceride distributions and did not establish equity."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Limitations of routinely recorded LDL-C as reference standard",
+     "effect": "After potentially excluding Friedewald-substituted reference values, ML MAE increased to 11.92 mg/dL; agreement is against routine measurements, not beta-quantification.",
+     "quote": "After potentially excluding Friedewald-substituted reference values, the ML MAE increased to 11.92 mg/dL but remained lower than that of the published equations."
+    }
+   ],
+   "unlisted_practices": [
+    "Refitting established equations on local training data to fairly compare against ML models",
+    "Testing reduced-input model configurations for noninferiority"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "any_ai"
+   ],
+   "country": "United States",
+   "sample_size": 22913,
+   "sample_unit": "adults",
+   "models_evaluated": [
+    "stacked ML ensemble",
+    "15-feature ML configuration",
+    "11-feature ML configuration",
+    "reduced-input ML configuration",
+    "Friedewald equation",
+    "Sampson/National Institutes of Health (NIH) equation",
+    "Martin/Hopkins equation",
+    "refitted equation forms"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Potentially substituted reference values",
+     "effect": "After potentially excluding Friedewald-substituted reference values, ML MAE increased to 11.92 mg/dL but remained lower than published equations.",
+     "quote": "After potentially excluding Friedewald-substituted reference values, the ML MAE increased to 11.92 mg/dL but remained lower than that of the published equations."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "ML versus refitted equations",
+     "effect": "Best refitted equation MAE 10.51 mg/dL vs 11-feature ML 10.14 mg/dL; paired difference -0.37 mg/dL (95% CI -0.61 to -0.16).",
+     "quote": "The best refitted equation achieved an MAE of 10.51 mg/dL, compared with 10.14 mg/dL,for the 11-feature ML configuration (paired difference -0.37 mg/dL, 95% CI -0.61 to -0.16 mg/dL)."
+    },
+    {
+     "rec_id": "R311",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Performance by triglyceride/fasting subgroup",
+     "effect": "Remaining difference at triglycerides \u2265200 mg/dL: -0.46 mg/dL (95% CI -0.77 to -0.17); likely nonfasting: -0.89 (95% CI -1.23 to -0.56); not distinguishable at lower triglycerides/fasting.",
+     "quote": "The remaining difference was observed at triglyceride concentrations of \u2265200 mg/dL (-0.46 mg/dL, 95% CI -0.77 to -0.17 mg/dL) and in likely nonfasting samples (-0.89 mg/dL, 95% CI -1.23 to -0.56 mg/dL) but was not statistically distinguishable from zero at lower triglyceride concentrations or in likely fasting samples."
+    }
+   ],
+   "unlisted_practices": [
+    "Refitting established comparator equations on the same training data to separate local-fitting effects from model-form effects."
+   ]
+  },
+  "gemini": {
+   "design": "cross_sectional_or_descriptive",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 22913,
+   "sample_unit": "adults",
+   "models_evaluated": [
+    "stacked ML ensemble",
+    "Friedewald equation",
+    "Sampson/NIH equation",
+    "Martin/Hopkins equation"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "agreement MAE comparing ML with refitted equations",
+     "effect": "Best refitted equation MAE was 10.51 mg/dL vs 10.14 mg/dL for 11-feature ML (paired difference -0.37 mg/dL, 95% CI -0.61 to -0.16 mg/dL)",
+     "quote": "The best refitted equation achieved an MAE of 10.51 mg/dL, compared with 10.14 mg/dL,for the 11-feature ML configuration (paired difference -0.37 mg/dL, 95% CI -0.61 to -0.16 mg/dL)."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "cross_sectional_or_descriptive",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "adults",
+ "sample_size": 22913,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "11-feature ML configuration",
+  "15-feature ML configuration",
+  "Friedewald equation",
+  "Martin/Hopkins equation",
+  "Sampson/NIH equation",
+  "Sampson/National Institutes of Health (NIH) equation",
+  "reduced-input ML configuration",
+  "refitted equation forms",
+  "stacked ML ensemble",
+  "stacked ML ensemble (15-feature and 11-feature configurations)"
+ ],
+ "links": [
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 0.67,
+   "outcome": "ML versus refitted equations",
+   "effect": "Best refitted equation MAE 10.51 mg/dL vs 11-feature ML 10.14 mg/dL; paired difference -0.37 mg/dL (95% CI -0.61 to -0.16).",
+   "quote": "The best refitted equation achieved an MAE of 10.51 mg/dL, compared with 10.14 mg/dL,for the 11-feature ML configuration (paired difference -0.37 mg/dL, 95% CI -0.61 to -0.16 mg/dL).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R311",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Performance across subgroups and triglyceride strata",
+   "effect": "ML difference persisted at triglycerides \u2265200 mg/dL (-0.46 mg/dL) and in likely nonfasting samples (-0.89 mg/dL) but not at lower triglycerides; subgroup differences did not establish equity.",
+   "quote": "Subgroup differences were influenced by triglyceride distributions and did not establish equity.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R093",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Limitations of routinely recorded LDL-C as reference standard",
+   "effect": "After potentially excluding Friedewald-substituted reference values, ML MAE increased to 11.92 mg/dL; agreement is against routine measurements, not beta-quantification.",
+   "quote": "After potentially excluding Friedewald-substituted reference values, the ML MAE increased to 11.92 mg/dL but remained lower than that of the published equations.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "contested_links": [],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 1.0,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Refitting established comparator equations on the same training data to separate local-fitting effects from model-form effects.",
+  "Refitting established equations on local training data to fairly compare against ML models",
+  "Testing reduced-input model configurations for noninferiority"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43204768",
+ "screen": {
+  "id": "pmid:43204768",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local refitting/recalibration of equations on same training data",
+  "user": "none",
+  "reason": "This is a retrospective model-development and benchmarking study comparing machine learning to traditional equations for estimating LDL-C without evaluating clinical deployment, workflows, or deployment safeguards.",
+  "primary": {
+   "category": "out_of_scope",
+   "setting": "offline_or_simulated",
+   "tests_practice": false,
+   "practice": ""
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43204768",
+   "empirical": 0.94,
+   "tests_practice": 0.5,
+   "real_deployment": 0.05
+  }
+ },
+ "oa_retried": false
+}
