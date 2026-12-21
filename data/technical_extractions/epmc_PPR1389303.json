@@ -1,0 +1,40 @@
+{
+ "id": "epmc:PPR1389303",
+ "families": [
+  "model_choice_adaptation",
+  "uncertainty_deferral"
+ ],
+ "links": [
+  {
+   "control_id": "T048",
+   "comparator_used": "Uncalibrated model probabilities, compared with temperature scaling, Platt scaling and isotonic regression",
+   "finding": "mixed",
+   "outcome": "Calibration error (ECE), overall and across demographic subgroups",
+   "effect": "Post-hoc recalibration reduced aggregate calibration error but did not uniformly close subgroup gaps. Before recalibration, Asian and Hispanic patients had 3-4x higher ECE than White patients. No other numbers are reported in the text.",
+   "tradeoff": "Benefits went mainly to well-represented groups, so subgroup calibration disparities persisted.",
+   "quote": "Second, standard post-hoc recalibration reduces aggregate calibration error but does not uniformly close subgroup gaps, primarily benefiting well-represented groups.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T046",
+   "comparator_used": "No outcome comparison against outputting all predictions; deferral rates were compared across demographic subgroups (e.g., 80+ vs younger cohorts)",
+   "finding": "mixed",
+   "outcome": "Deferral rates of high-uncertainty cases to clinician review across demographic subgroups",
+   "effect": "Patients aged 80+ were deferred at rates approximately 50% higher than younger cohorts; deferral rates also varied across ethnic groups. Better-calibrated models tended to produce more equitable deferral patterns.",
+   "tradeoff": "Uncertainty-based deferral introduced its own demographic bias, with elderly and some ethnic groups deferred more often.",
+   "quote": "Third, selective prediction---wherein the model defers high-uncertainty cases to clinician review---introduces its own demographic bias: elderly patients (80+) are deferred at rates approximately 50% higher than younger cohorts, and deferral rates vary meaningfully across ethnic groups.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "post-hoc recalibration and selective prediction / deferral to clinician review"
+}

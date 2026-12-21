@@ -1,0 +1,39 @@
+{
+ "id": "epmc:PPR1397636",
+ "families": [
+  "agent_tool_design",
+  "human_workflow_design",
+  "uncertainty_deferral",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T173",
+   "comparator_used": "Benchmark grades of completed agent runs (no separate checking agent, i.e. accepting runs as completed); no direct no-validator arm",
+   "finding": "favours_control",
+   "outcome": "Disposition of completed agent runs (pass, send back, review, escalate) versus benchmark correctness",
+   "effect": "0 of 81 benchmark-failed runs passed; 40 sent back, 37 routed to review, 4 escalated. Of 119 benchmark-correct runs, 85 passed and 34 were sent back; none reached review or escalation. The engine assigned a cause to 46 of 81 failures, 44 matching the adjudicated failure stage.",
+   "tradeoff": "34 of 119 correct runs were sent back under the study's format and urgency rules; effects on clinician workload and patient safety were not measured.",
+   "quote": "None of the 81 benchmark-failed runs received a pass.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  },
+  {
+   "control_id": "T168",
+   "comparator_used": "Single validator with the same access (single-validator ablation)",
+   "finding": "mixed",
+   "outcome": "Agreement of dispositions and matching of adjudicated failure stage",
+   "effect": "Single validator matched 197/200 dispositions and 22/81 adjudicated failure stages, versus 44 of 46 attributed causes matching the adjudicated failure stage with the three-validator configuration.",
+   "tradeoff": "",
+   "quote": "A single validator with the same access matched 197/200 dispositions and 22/81 adjudicated failure stages.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  }
+ ],
+ "setting": "benchmark_only",
+ "design_hint": "policy-driven LLM validation of agent runs with routing to human review/escalation"
+}

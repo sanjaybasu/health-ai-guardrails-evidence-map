@@ -1,0 +1,421 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 41515,
+   "sample_unit": "ICU stays (31,020 MIMIC-IV and 10,495 eICU-CRD)",
+   "models_evaluated": [
+    "logistic regression",
+    "gradient boosting",
+    "bidirectional LSTM"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "External discrimination and calibration versus internal performance of ICU delirium model",
+     "effect": "Gradient boosting AUROC fell from 0.848 internally to 0.744 externally; external risks overestimated, calibration slope 0.64 rising to 0.93 after recalibration.",
+     "quote": "External risks were overestimated; the calibration slope increased from 0.64 to 0.93 after recalibration."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Calibration error after local updating with limited local data",
+     "effect": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error.",
+     "quote": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Between-hospital variation in AUROC across eICU hospitals",
+     "effect": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85.",
+     "quote": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85."
+    },
+    {
+     "rec_id": "R512",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Alert rates and sensitivity at a frozen threshold across hospitals",
+     "effect": "A threshold flagging 10% of MIMIC-IV stays produced hospital alert rates of 4.9%-14.5% and sensitivities of 12%-40% externally.",
+     "quote": "A frozen threshold selected to flag 10% of stays in MIMIC-IV produced hospital alert rates of 4.9%-14.5% and sensitivities of 12%-40% externally."
+    },
+    {
+     "rec_id": "R546",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Generalization of model to new hospitals without updating",
+     "effect": "External AUROC 0.744 vs internal 0.848; discrimination, calibration, and alert performance varied across hospitals.",
+     "quote": "The model retained predictive ability in external validation, although discrimination, calibration, and alert performance varied across hospitals."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Sensitivity of full model versus simple age-and-GCS baseline at equal alert workload",
+     "effect": "At equal 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline.",
+     "quote": "At equal 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline."
+    }
+   ],
+   "unlisted_practices": [
+    "Recalibration of predicted risks using limited local data",
+    "Assessing CAM-ICU assessment coverage as a determinant of model validity"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "not reported",
+   "sample_size": 41515,
+   "sample_unit": "ICU stays",
+   "models_evaluated": [
+    "Logistic regression",
+    "Gradient boosting",
+    "Bidirectional long short-term memory network",
+    "Age-and-GCS baseline"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Internal versus external discrimination",
+     "effect": "Gradient boosting AUROC was 0.848 (95% CI 0.834-0.864) internally and 0.744 (95% CI 0.724-0.764) externally.",
+     "quote": "Gradient boosting achieved an internal area under the receiver operating characteristic curve (AUROC) of 0.848 (95% CI 0.834-0.864) and an external AUROC of 0.744 (95% CI 0.724-0.764)."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "External calibration",
+     "effect": "External risks were overestimated; calibration slope increased from 0.64 to 0.93 after recalibration.",
+     "quote": "External risks were overestimated; the calibration slope increased from 0.64 to 0.93 after recalibration."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Full model versus simple baseline",
+     "effect": "At 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline.",
+     "quote": "At equal 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline."
+    },
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "External performance versus development cohort",
+     "effect": "Gradient boosting AUROC was 0.848 internally and 0.744 externally.",
+     "quote": "Gradient boosting achieved an internal area under the receiver operating characteristic curve (AUROC) of 0.848 (95% CI 0.834-0.864) and an external AUROC of 0.744 (95% CI 0.724-0.764)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Calibration after local updating",
+     "effect": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error.",
+     "quote": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Between-hospital discrimination variation",
+     "effect": "Across 13 hospitals with at least 20 events, 95% AUROC prediction interval was 0.60-0.85.",
+     "quote": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85."
+    },
+    {
+     "rec_id": "R512",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Hospital alert burden and sensitivity",
+     "effect": "A MIMIC-IV threshold flagging 10% produced external hospital alert rates 4.9%-14.5% and sensitivities 12%-40%.",
+     "quote": "A frozen threshold selected to flag 10% of stays in MIMIC-IV produced hospital alert rates of 4.9%-14.5% and sensitivities of 12%-40% externally."
+    }
+   ],
+   "unlisted_practices": [
+    "Assessing CAM-ICU assessment coverage and delirium assessment practices during external evaluation"
+   ]
+  },
+  "gemini": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "United States",
+   "sample_size": 41515,
+   "sample_unit": "stays",
+   "models_evaluated": [
+    "Logistic regression",
+    "Gradient boosting",
+    "Bidirectional long short-term memory network"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "external discrimination drop and risk overestimation",
+     "effect": "internal AUROC was 0.848 (95% CI 0.834-0.864) vs external AUROC 0.744 (95% CI 0.724-0.764)",
+     "quote": "Gradient boosting achieved an internal area under the receiver operating characteristic curve (AUROC) of 0.848 (95% CI 0.834-0.864) and an external AUROC of 0.744 (95% CI 0.724-0.764)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "effect of local updating on calibration error",
+     "effect": "updating with 100-200 stays reduced median calibration error, but some updates increased error",
+     "quote": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "cross-hospital variation in discrimination",
+     "effect": "95% AUROC prediction interval was 0.60-0.85 across 13 hospitals with at least 20 delirium events",
+     "quote": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "retrospective_replay_with_raters",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "United States",
+ "sample_unit": "ICU stays (31,020 MIMIC-IV and 10,495 eICU-CRD)",
+ "sample_size": 41515,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "Age-and-GCS baseline",
+  "Bidirectional long short-term memory network",
+  "Gradient boosting",
+  "Logistic regression",
+  "bidirectional LSTM",
+  "gradient boosting",
+  "logistic regression"
+ ],
+ "links": [
+  {
+   "rec_id": "R121",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "External discrimination and calibration versus internal performance of ICU delirium model",
+   "effect": "Gradient boosting AUROC fell from 0.848 internally to 0.744 externally; external risks overestimated, calibration slope 0.64 rising to 0.93 after recalibration.",
+   "quote": "External risks were overestimated; the calibration slope increased from 0.64 to 0.93 after recalibration.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Calibration error after local updating with limited local data",
+   "effect": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error.",
+   "quote": "Local updating with 100-200 stays reduced median calibration error, but some updates increased error.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R131",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Between-hospital variation in AUROC across eICU hospitals",
+   "effect": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85.",
+   "quote": "Among 13 hospitals with at least 20 delirium events, the 95% AUROC prediction interval was 0.60-0.85.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R512",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Alert rates and sensitivity at a frozen threshold across hospitals",
+   "effect": "A threshold flagging 10% of MIMIC-IV stays produced hospital alert rates of 4.9%-14.5% and sensitivities of 12%-40% externally.",
+   "quote": "A frozen threshold selected to flag 10% of stays in MIMIC-IV produced hospital alert rates of 4.9%-14.5% and sensitivities of 12%-40% externally.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 0.5,
+   "outcome": "Sensitivity of full model versus simple age-and-GCS baseline at equal alert workload",
+   "effect": "At equal 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline.",
+   "quote": "At equal 10% alert workload, sensitivity was 34.7% for the full model and 31.8% for an age-and-GCS baseline.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R546",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Generalization of model to new hospitals without updating",
+   "effect": "External AUROC 0.744 vs internal 0.848; discrimination, calibration, and alert performance varied across hospitals.",
+   "quote": "The model retained predictive ability in external validation, although discrimination, calibration, and alert performance varied across hospitals.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Internal versus external discrimination",
+   "effect": "Gradient boosting AUROC was 0.848 (95% CI 0.834-0.864) internally and 0.744 (95% CI 0.724-0.764) externally.",
+   "quote": "Gradient boosting achieved an internal area under the receiver operating characteristic curve (AUROC) of 0.848 (95% CI 0.834-0.864) and an external AUROC of 0.744 (95% CI 0.724-0.764).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "External calibration",
+   "effect": "External risks were overestimated; calibration slope increased from 0.64 to 0.93 after recalibration.",
+   "quote": "External risks were overestimated; the calibration slope increased from 0.64 to 0.93 after recalibration.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [],
+ "agreement": {
+  "design": 0.33,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Assessing CAM-ICU assessment coverage and delirium assessment practices during external evaluation",
+  "Assessing CAM-ICU assessment coverage as a determinant of model validity",
+  "Recalibration of predicted risks using limited local data"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1389089",
+ "screen": {
+  "id": "epmc:PPR1389089",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local validation or recalibration before go-live",
+  "user": "none",
+  "reason": "The study conducts a multi-hospital external validation evaluating alert threshold policies and tests the effect of local model updating/recalibration using small local datasets before go-live.",
+  "jev": {
+   "id": "epmc:PPR1389089",
+   "empirical": 0.97,
+   "tests_practice": 0.91,
+   "real_deployment": 0.04
+  }
+ },
+ "oa_retried": false
+}
