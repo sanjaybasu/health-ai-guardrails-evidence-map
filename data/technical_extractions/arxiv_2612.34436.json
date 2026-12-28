@@ -1,0 +1,41 @@
+{
+ "id": "arxiv:2612.34436",
+ "families": [
+  "grounding_retrieval",
+  "input_data_handling"
+ ],
+ "links": [
+  {
+   "control_id": "T138",
+   "comparator_used": "Raw interRAI data (item codes and scores) supplied to the LLM without Codebook enrichment",
+   "finding": "favours_control",
+   "outcome": "Summary quality (modified PDQI-9 mean score) and major hallucinations",
+   "effect": "Mean quality improved by about 9% (to 3.82/5 for HC and 3.92 for LTCF; Cohen's d = 0.692 and 0.708; P < 0.0001); major hallucinations reduced by 35-39%",
+   "tradeoff": "",
+   "quote": "Enrichment improved mean quality scores by about 9% (to 3.82 of 5 for HC and 3.92 for LTCF; Cohen's d = 0.692 and 0.708; P < 0.0001) and reduced major hallucinations by 35-39%.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T026",
+   "comparator_used": "Codebook-enriched interRAI data without RAG",
+   "finding": "mixed",
+   "outcome": "Major hallucinations and summary quality",
+   "effect": "No consistent additional benefit; slightly reduced major hallucinations in HC but increased them in LTCF",
+   "tradeoff": "RAG summaries contained assumption-making (filling gaps with plausible but unverified assumptions) that automated metrics did not detect; expert review identified it",
+   "quote": "RAG gave no consistent additional benefit, slightly reducing major hallucinations in HC but increasing them in LTCF.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "retrieval-augmented generation and structured data enrichment"
+}

@@ -1,0 +1,409 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "quasi_experimental",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "Germany and Sweden",
+   "sample_size": 17,
+   "sample_unit": "clinicians",
+   "models_evaluated": [
+    "SepsisVision late-fusion neural network with GradientSHAP explanations"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R174",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Automation bias and detection of incorrect AI predictions by clinicians",
+     "effect": "Automation bias occurred in explanatory 4/17 (24%) and exploratory 5/17 (29%); accuracy on AI-incorrect cases fell, up to 80% to 40% post-AI with the exploratory XUI false-positive case.",
+     "quote": "Overall, automation bias was observed in both XUI conditions ( Table 3 )."
+    },
+    {
+     "rec_id": "R105",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Clinician decision accuracy with AI versus before AI exposure, overreliance",
+     "effect": "Post-AI accuracy did not improve (explanatory 72.5% vs pre 74.5%; exploratory 74.5% vs pre 78.4%); gains on AI-correct cases offset by losses on AI-incorrect cases.",
+     "quote": "The AI prediction did not detectably improve or reduce accuracy in either condition."
+    },
+    {
+     "rec_id": "R156",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Effect of explanation interface design on appropriate skepticism and automation bias",
+     "effect": "Appropriate skepticism 65% explanatory vs 47% exploratory; automation bias similar (24% vs 29%). Interactive interface reduced skepticism in less-experienced (50% to 20%) but not in ICU-experienced clinicians (86% both).",
+     "quote": "Appropriate skepticism was more frequent than automation bias in both conditions."
+    },
+    {
+     "rec_id": "R214",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Confidence calibration after AI exposure without uncertainty display",
+     "effect": "Post-AI confidence rose from 3.29 to 3.67 under the exploratory XUI without an accuracy gain (accuracy 78.4% to 74.5%).",
+     "quote": "Mean decision confidence increased descriptively from pre- to post-AI in the exploratory condition, without a corresponding increase in mean decision accuracy."
+    },
+    {
+     "rec_id": "R103",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Usability, workload and task time of two interface designs with representative clinicians",
+     "effect": "SUS 85.9 vs 71.3 (adjusted P=.001, r=0.898); workload lower (adjusted P=.025); task time shorter (adjusted P=.019) with explanatory XUI.",
+     "quote": "SUS scores were significantly higher for the explanatory XUI (mean 85.9, SD 10.3) than for the exploratory XUI (mean 71.3, SD 17.0; W=5.5, adjusted P =.001, r =0.898)."
+    },
+    {
+     "rec_id": "R173",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Clinician performance with AI support versus standalone model quality",
+     "effect": "Despite AUROC 0.82 model, aggregate human accuracy did not improve with AI; reliance differed by interface and expertise.",
+     "quote": "Overall post-AI decision accuracy and automation bias were similar in both conditions, and the AI did not improve aggregate decision quality in either condition."
+    }
+   ],
+   "unlisted_practices": [
+    "Layered expertise-adaptive explanation interface with guided default and on-demand exploratory depth",
+    "Pre-AI commitment (clinician records own judgment before seeing AI prediction)"
+   ]
+  },
+  "openai": {
+   "design": "vignette_simulation",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "Germany and Sweden",
+   "sample_size": 17,
+   "sample_unit": "health care professionals",
+   "models_evaluated": [
+    "SepsisVision explanatory XUI",
+    "SepsisVision exploratory XUI",
+    "late-fusion neural network sepsis mortality risk model"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R103",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "usability with target users",
+     "effect": "SUS 85.9 (SD 10.3) explanatory vs 71.3 (SD 17.0) exploratory; adjusted P=.001; r=0.898.",
+     "quote": "SUS scores were significantly higher for the explanatory XUI (mean 85.9, SD 10.3) than for the exploratory XUI (mean 71.3, SD 17.0; W=5.5, adjusted P =.001, r =0.898)."
+    },
+    {
+     "rec_id": "R105",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "pre/post-AI accuracy on wrong prediction",
+     "effect": "Exploratory false-positive case accuracy dropped from 80% pre-AI to 40% post-AI.",
+     "quote": "This pattern was most pronounced for the exploratory XUI in the false positive case, where accuracy dropped from 80% pre-AI to 40% post-AI."
+    },
+    {
+     "rec_id": "R156",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "skepticism and automation bias",
+     "effect": "Appropriate skepticism higher with explanatory XUI, 65% vs 47%, but automation bias occurred in both conditions.",
+     "quote": "Automation bias occurred in both conditions (explanatory 4/17, 24%; exploratory 5/17, 29%), and appropriate skepticism was higher with the explanatory XUI overall (65% vs 47%)."
+    },
+    {
+     "rec_id": "R174",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "automation bias",
+     "effect": "Among initially correct participants: 4/15 (27%) explanatory and 5/13 (38%) exploratory switched to wrong AI prediction.",
+     "quote": "Among initially correct participants, automation bias occurred in 4 of 15 (27%) cases with the explanatory XUI and in 5 of 13 (38%) cases with the exploratory XUI."
+    },
+    {
+     "rec_id": "R224",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "confidence calibration after AI",
+     "effect": "Exploratory confidence increased from 3.29 to 3.67 without a matching accuracy gain.",
+     "quote": "Mean confidence rose after AI exposure under the exploratory XUI (3.29-3.67), without a matching accuracy gain."
+    },
+    {
+     "rec_id": "R230",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "skepticism by expertise",
+     "effect": "Exploratory appropriate skepticism was 85.7% in ICU-experienced vs 20.0% in no-ICU participants.",
+     "quote": "ICU participants showed higher appropriate skepticism than no ICU participants in the exploratory XUI condition (85.7% vs 20.0%), while the explanatory XUI difference was smaller (85.7% vs 50.0%)."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "vignette_simulation",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "Germany, Sweden",
+   "sample_size": 17,
+   "sample_unit": "clinicians",
+   "models_evaluated": [
+    "SepsisVision"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R174",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "automation bias and appropriate skepticism across XUI conditions",
+     "effect": "Automation bias occurred in 24% (explanatory) and 29% (exploratory) of clinicians, while appropriate skepticism was 65% versus 47%.",
+     "quote": "Automation bias occurred in both conditions (explanatory 4/17, 24%; exploratory 5/17, 29%), and appropriate skepticism was higher with the explanatory XUI overall (65% vs 47%)."
+    },
+    {
+     "rec_id": "R230",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "reliance and skepticism divergence by clinical expertise under exploratory interface",
+     "effect": "Less-experienced clinicians had 67% conditional automation bias vs 14% for experienced clinicians, and 20% vs 86% appropriate skepticism (r=0.82, 95% CI 0.66-0.91).",
+     "quote": "With the more detailed exploratory XUI, less-experienced clinicians were far more likely to abandon a correct judgment and follow an incorrect AI prediction (conditional automation bias 67% vs 14% for experienced clinicians) and showed much lower appropriate skepticism (20% vs 86%), a gradient strongly predicted by self-rated sepsis experience ( r =0.82, 95% CI 0.66-0.91)."
+    }
+   ],
+   "unlisted_practices": [
+    "Exploratory interactive explainable user interfaces with counterfactual analysis versus static explanatory interfaces"
+   ]
+  }
+ },
+ "design": "vignette_simulation",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "Germany and Sweden",
+ "sample_unit": "clinicians",
+ "sample_size": 17,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "English"
+ ],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "SepsisVision",
+  "SepsisVision explanatory XUI",
+  "SepsisVision exploratory XUI",
+  "SepsisVision late-fusion neural network with GradientSHAP explanations",
+  "late-fusion neural network sepsis mortality risk model"
+ ],
+ "links": [
+  {
+   "rec_id": "R174",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Automation bias and detection of incorrect AI predictions by clinicians",
+   "effect": "Automation bias occurred in explanatory 4/17 (24%) and exploratory 5/17 (29%); accuracy on AI-incorrect cases fell, up to 80% to 40% post-AI with the exploratory XUI false-positive case.",
+   "quote": "Overall, automation bias was observed in both XUI conditions ( Table 3 ).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R156",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of explanation interface design on appropriate skepticism and automation bias",
+   "effect": "Appropriate skepticism 65% explanatory vs 47% exploratory; automation bias similar (24% vs 29%). Interactive interface reduced skepticism in less-experienced (50% to 20%) but not in ICU-experienced clinicians (86% both).",
+   "quote": "Appropriate skepticism was more frequent than automation bias in both conditions.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R103",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Usability, workload and task time of two interface designs with representative clinicians",
+   "effect": "SUS 85.9 vs 71.3 (adjusted P=.001, r=0.898); workload lower (adjusted P=.025); task time shorter (adjusted P=.019) with explanatory XUI.",
+   "quote": "SUS scores were significantly higher for the explanatory XUI (mean 85.9, SD 10.3) than for the exploratory XUI (mean 71.3, SD 17.0; W=5.5, adjusted P =.001, r =0.898).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R230",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "skepticism by expertise",
+   "effect": "Exploratory appropriate skepticism was 85.7% in ICU-experienced vs 20.0% in no-ICU participants.",
+   "quote": "ICU participants showed higher appropriate skepticism than no ICU participants in the exploratory XUI condition (85.7% vs 20.0%), while the explanatory XUI difference was smaller (85.7% vs 50.0%).",
+   "linked_by": [
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R105",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Clinician decision accuracy with AI versus before AI exposure, overreliance",
+   "effect": "Post-AI accuracy did not improve (explanatory 72.5% vs pre 74.5%; exploratory 74.5% vs pre 78.4%); gains on AI-correct cases offset by losses on AI-incorrect cases.",
+   "quote": "The AI prediction did not detectably improve or reduce accuracy in either condition.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R173",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Clinician performance with AI support versus standalone model quality",
+   "effect": "Despite AUROC 0.82 model, aggregate human accuracy did not improve with AI; reliance differed by interface and expertise.",
+   "quote": "Overall post-AI decision accuracy and automation bias were similar in both conditions, and the AI did not improve aggregate decision quality in either condition.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R224",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "confidence calibration after AI",
+   "effect": "Exploratory confidence increased from 3.29 to 3.67 without a matching accuracy gain.",
+   "quote": "Mean confidence rose after AI exposure under the exploratory XUI (3.29-3.67), without a matching accuracy gain.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R214",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R105",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.67,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Exploratory interactive explainable user interfaces with counterfactual analysis versus static explanatory interfaces",
+  "Layered expertise-adaptive explanation interface with guided default and on-demand exploratory depth",
+  "Pre-AI commitment (clinician records own judgment before seeing AI prediction)"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43231502",
+ "screen": {
+  "id": "pmid:43231502",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "explainable user interface design (explanatory vs exploratory) to mitigate automation bias",
+  "user": "clinician_or_staff",
+  "reason": "The study directly compares two user interface design paradigms (static explanatory vs interactive exploratory explainable interfaces) to evaluate their impact on clinical decision-making, automation bias, and reliance on incorrect AI predictions.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "explainable user interface design (explanatory vs exploratory XUIs)"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43231502",
+   "empirical": 0.97,
+   "tests_practice": 0.09,
+   "real_deployment": 0.06
+  }
+ },
+ "oa_retried": false
+}

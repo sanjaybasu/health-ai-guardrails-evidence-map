@@ -1,0 +1,294 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "other",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "China; United States",
+   "sample_size": 27261,
+   "sample_unit": "patients with sepsis (2,428 development cohort; 24,833 MIMIC-IV)",
+   "models_evaluated": [
+    "LightGBM",
+    "baseline-support-count model",
+    "Fine-Gray models"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Brier score and net benefit after local recalibration on MIMIC-IV evaluation subset",
+     "effect": "Recalibration reduced Brier score from 0.0789 to 0.0349 in 17,384 patients; net benefit rose from -0.0158 to 0.0045 at 10% threshold and from -0.0483 to zero at 30%.",
+     "quote": "In 17,384 MIMIC-IV evaluation patients, recalibration reduced the Brier score from 0.0789 to 0.0349, with PPV of 10.67% at 59.10% sensitivity."
+    },
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Discrimination drop from internal to external validation",
+     "effect": "AUROC fell from 0.871 internally to 0.786 externally; AUPRC from 0.596 to 0.138; external PPV 11.09% vs 59.33% internal.",
+     "quote": "Selected for its overall internal validation performance, the nine-predictor LightGBM model achieved areas under the receiver operating characteristic curve (AUROCs) of 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally."
+    }
+   ],
+   "unlisted_practices": [
+    "Comparison of ML model against a baseline-support-count simple model",
+    "SHAP-based interpretability of a predictive model"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "China; United States",
+   "sample_size": 27261,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "LightGBM",
+    "baseline-support-count model",
+    "Fine-Gray models",
+    "eight algorithms not specified in abstract"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Internal versus external AUROC",
+     "effect": "LightGBM AUROC was 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally.",
+     "quote": "Selected for its overall internal validation performance, the nine-predictor LightGBM model achieved areas under the receiver operating characteristic curve (AUROCs) of 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "AUROC versus baseline-support-count model",
+     "effect": "LightGBM AUROCs 0.871 internal/0.786 external; baseline-support-count 0.659 internal/0.667 external.",
+     "quote": "The baseline-support-count model achieved AUROCs of 0.659 internally and 0.667 externally."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Calibration after local recalibration",
+     "effect": "Brier score decreased from 0.0789 to 0.0349; PPV was 10.67% at 59.10% sensitivity in 17,384 MIMIC-IV evaluation patients.",
+     "quote": "In 17,384 MIMIC-IV evaluation patients, recalibration reduced the Brier score from 0.0789 to 0.0349, with PPV of 10.67% at 59.10% sensitivity."
+    },
+    {
+     "rec_id": "R138",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "PPV at training-derived threshold",
+     "effect": "PPV was 59.33% internally, while external validation had sensitivity 56.53%, specificity 81.97%, and PPV 11.09%.",
+     "quote": "At the training-derived threshold, positive predictive value (PPV) was 59.33% in internal validation, and sensitivity, specificity, and PPV were 56.53%, 81.97%, and 11.09%, respectively, in external validation."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "cross_sectional_or_descriptive",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "predictive_risk"
+   ],
+   "country": "China, United States",
+   "sample_size": 27261,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "LightGBM",
+    "baseline-support-count model",
+    "Fine-Gray"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "discrimination drop on external validation",
+     "effect": "AUROC was 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally",
+     "quote": "Selected for its overall internal validation performance, the nine-predictor LightGBM model achieved areas under the receiver operating characteristic curve (AUROCs) of 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Brier score and PPV after local recalibration",
+     "effect": "recalibration reduced the Brier score from 0.0789 to 0.0349, with PPV of 10.67% at 59.10% sensitivity",
+     "quote": "In 17,384 MIMIC-IV evaluation patients, recalibration reduced the Brier score from 0.0789 to 0.0349, with PPV of 10.67% at 59.10% sensitivity."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "other",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "China; United States",
+ "sample_unit": "patients",
+ "sample_size": 27261,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [],
+ "technology": [
+  "predictive_risk"
+ ],
+ "models_evaluated": [
+  "Fine-Gray",
+  "Fine-Gray models",
+  "LightGBM",
+  "baseline-support-count model",
+  "eight algorithms not specified in abstract"
+ ],
+ "links": [
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Brier score and net benefit after local recalibration on MIMIC-IV evaluation subset",
+   "effect": "Recalibration reduced Brier score from 0.0789 to 0.0349 in 17,384 patients; net benefit rose from -0.0158 to 0.0045 at 10% threshold and from -0.0483 to zero at 30%.",
+   "quote": "In 17,384 MIMIC-IV evaluation patients, recalibration reduced the Brier score from 0.0789 to 0.0349, with PPV of 10.67% at 59.10% sensitivity.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Discrimination drop from internal to external validation",
+   "effect": "AUROC fell from 0.871 internally to 0.786 externally; AUPRC from 0.596 to 0.138; external PPV 11.09% vs 59.33% internal.",
+   "quote": "Selected for its overall internal validation performance, the nine-predictor LightGBM model achieved areas under the receiver operating characteristic curve (AUROCs) of 0.871 (95% CI, 0.836-0.904) internally and 0.786 (95% CI, 0.772-0.800) externally.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "AUROC versus baseline-support-count model",
+   "effect": "LightGBM AUROCs 0.871 internal/0.786 external; baseline-support-count 0.659 internal/0.667 external.",
+   "quote": "The baseline-support-count model achieved AUROCs of 0.659 internally and 0.667 externally.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R138",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "PPV at training-derived threshold",
+   "effect": "PPV was 59.33% internally, while external validation had sensitivity 56.53%, specificity 81.97%, and PPV 11.09%.",
+   "quote": "At the training-derived threshold, positive predictive value (PPV) was 59.33% in internal validation, and sensitivity, specificity, and PPV were 56.53%, 81.97%, and 11.09%, respectively, in external validation.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [],
+ "agreement": {
+  "design": 0.33,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 0.67,
+  "sample_unit": 0.67,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Comparison of ML model against a baseline-support-count simple model",
+  "SHAP-based interpretability of a predictive model"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43240192",
+ "screen": {
+  "id": "pmid:43240192",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "predictive_risk"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local recalibration before deployment/evaluation",
+  "user": "none",
+  "reason": "The study develops and externally validates a clinical risk prediction model and specifically tests the impact of local recalibration on performance metrics and net benefit in an external cohort.",
+  "jev": {
+   "id": "pmid:43240192",
+   "empirical": 0.97,
+   "tests_practice": 0.84,
+   "real_deployment": 0.04
+  }
+ },
+ "oa_retried": false
+}

@@ -1,0 +1,468 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "China",
+   "sample_size": 504,
+   "sample_unit": "prenatal ultrasound abnormality excerpts (cases)",
+   "models_evaluated": [
+    "DeepSeek-V4-Flash",
+    "Qwen3.6-35B-A3B",
+    "Qwen3-14B",
+    "Qwen3.5-9B"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "Chinese",
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Joint F1 on internal cross-validation versus external hospital holdout validation",
+     "effect": "Internal best joint F1 0.957; external best 0.981; Qwen3.5-9B zero-shot 0.899 internal vs 0.923 external. Nearest-neighbor fell from 0.714 to 0.541 externally, showing site dependence.",
+     "quote": "External validation showed broadly consistent results ( Table 2 )."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Inter-annotator agreement with independent annotators and senior adjudication",
+     "effect": "Preadjudication joint-set agreement 437/504 (86.7%); category \u03ba 0.934; 4-state \u03ba 0.907; disagreements adjudicated by senior physician.",
+     "quote": "Category-assignment \u03ba was 0.934 (95% CI 0.914\u20100.953), and 4-state \u03ba was 0.907 (95% CI 0.885\u20100.928)."
+    },
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Structured output format failures across inference modes",
+     "effect": "No format failures in fast mode (0/6048); thinking mode failed in 628/1512 (41.5%) Qwen3.5-9B outputs and 308/1512 (20.4%) Qwen3.6-35B-A3B outputs.",
+     "quote": "In the thinking mode, ERR-FMT occurred in 628 of 1512 (41.5%) outputs for Qwen3.5-9B and 308 of 1512 (20.4%) for Qwen3.6-35B-A3B, and 0 of 1512 for both Qwen3-14B and DeepSeek-V4-Flash."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "LLM performance versus nearest-neighbor baseline on same data",
+     "effect": "Nearest-neighbor joint F1 0.714 internal and 0.541 external versus best LLM 0.957 and 0.981.",
+     "quote": "The nearest-neighbor baseline remained inadequate compared with the strong fast-mode LLM configurations, indicating that copying similar-case labels alone was insufficient."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Effect of retrieval of local annotated cases (no fine-tuning) on joint F1 for Qwen3.5-9B",
+     "effect": "Internal joint F1 0.899 to 0.939 (diff 0.040, 95% CI 0.019-0.063; adj P=.002); external 0.923 to 0.934 (diff 0.011, 95% CI -0.008 to 0.034; adj P>.99).",
+     "quote": "Similarity-based RAG increased the microaveraged joint F 1 -score to 0.934, but the paired difference was compatible with no improvement (0.011, 95% CI \u22120.008 to 0.034; Holm-adjusted P >.99)."
+    },
+    {
+     "rec_id": "R490",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Residual errors in anatomical classification and certainty labels for Qwen3.5-9B fast zero-shot",
+     "effect": "57/504 cases lacked exact joint match (accuracy 0.887); 38/57 (66.7%) certainty-label errors, mostly present-to-suspected (26/42, 61.9%); 19 (33.3%) anatomical-category errors.",
+     "quote": "At the case level, 38 of 57 (66.7%) errors were certainty-label errors, in which the anatomical-category set was correct but certainty labels differed."
+    },
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "Joint F1 with retrieval-augmented generation versus zero-shot prompting",
+     "effect": "Similarity-based RAG improved internal joint F1 for Qwen3.5-9B (0.899 to 0.939, adj P=.002) but external gains were not significant; not superior to random-case RAG.",
+     "quote": "Similarity-based RAG was not statistically superior to random-case RAG in either cohort."
+    }
+   ],
+   "unlisted_practices": [
+    "Comparing fast versus thinking inference modes for structured output validity and accuracy",
+    "Using locally deployable open-weight models without fine-tuning for privacy-preserving report structuring"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "China",
+   "sample_size": 504,
+   "sample_unit": "prenatal ultrasound anomaly report excerpts/cases",
+   "models_evaluated": [
+    "DeepSeek-V4-Flash",
+    "Qwen3.6-35B-A3B",
+    "Qwen3-14B",
+    "Qwen3.5-9B",
+    "BAAI/bge-m3"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "Chinese",
+    "English"
+   ],
+   "links": [
+    {
+     "rec_id": "R091",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Identical retrieved excerpts in validation",
+     "effect": "Identical excerpt retrieval occurred in 94/254 (37.0%) internal cases; excluding them, Qwen3.5-9B fast similarity-RAG joint F1 was 0.912.",
+     "quote": "Similarity-based RAG retrieved an identical excerpt from the eligible knowledge base for 94 of 254 (37.0%) internal cases."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Physician annotation agreement",
+     "effect": "Preadjudication agreement: category set 464/504 (92.1%), category-certainty set 437/504 (86.7%); \u03ba 0.934 and 0.907.",
+     "quote": "Before adjudication, the 2 physicians agreed on the complete category set in 464 out of 504 (92.1%) cases and the complete category-certainty set in 437 out of 504 (86.7%) cases."
+    },
+    {
+     "rec_id": "R094",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Metric choice: micro versus macro F1",
+     "effect": "Qwen3.5-9B fast random-case RAG raised joint F1 to 0.932 from 0.899, but macrocategory F1 fell to 0.894 from 0.948.",
+     "quote": "Thus, improvements in the microaveraged joint F 1 -score did not necessarily imply improvement in equally weighted category performance."
+    },
+    {
+     "rec_id": "R107",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Comparison with simpler baseline",
+     "effect": "Nearest-neighbor joint F1: 0.714 internal, 0.541 external; best selected frameworks: 0.940/0.949/0.957 internal and 0.968/0.965/0.981 external.",
+     "quote": "The nearest-neighbor baseline remained inadequate compared with the strong fast-mode LLM configurations, indicating that copying similar-case labels alone was insufficient."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_mixed",
+     "outcome": "Cross-institutional generalizability",
+     "effect": "Nearest-neighbor joint F1 was 0.714 internal versus 0.541 external; best external LLM configurations remained high at 0.968, 0.965, and 0.981.",
+     "quote": "The poor performance of nearest-neighbor retrieval in the external cohort confirmed that semantic similarity alone could not accommodate institutional differences in category composition and reporting style."
+    },
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "RAG versus zero-shot joint F1",
+     "effect": "Qwen3.5-9B fast similarity RAG: internal 0.939 vs 0.899 (diff 0.040; 95% CI 0.019-0.063; P=.002); external 0.934 vs 0.923 (P>.99).",
+     "quote": "RAG improved internal microaveraged joint F 1 -scores, but the small external gains were not statistically significant."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "AI output classification errors",
+     "effect": "Qwen3.5-9B fast zero-shot: 57/504 joint exact errors; accuracy 0.887; 38/57 (66.7%) were certainty-label errors.",
+     "quote": "Among all 504 cases, 57 did not achieve exact joint-label agreement, corresponding to an overall joint exact accuracy of 0.887."
+    }
+   ],
+   "unlisted_practices": [
+    "Comparing fast versus thinking inference modes for structured JSON classification",
+    "Using fixed English prompts with Chinese clinical excerpts without task-specific fine-tuning"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "generative_llm"
+   ],
+   "country": "China",
+   "sample_size": 504,
+   "sample_unit": "cases",
+   "models_evaluated": [
+    "DeepSeek-V4-Flash",
+    "Qwen3.6-35B-A3B",
+    "Qwen3-14B",
+    "Qwen3.5-9B",
+    "BAAI/bge-m3"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": true,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "links": [
+    {
+     "rec_id": "R482",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "microaveraged joint F1-score",
+     "effect": "Internal joint F1 increased by 0.040 (95% CI 0.019-0.063; P=.002), but external joint F1 difference was 0.011 (95% CI -0.008 to 0.034; P>.99); similarity-based RAG was not statistically superior to random-case RAG.",
+     "quote": "RAG improved internal microaveraged joint F 1 -scores, but the small external gains were not statistically significant."
+    }
+   ],
+   "unlisted_practices": [
+    "Comparing extended reasoning (thinking mode) versus standard inference (fast mode) for clinical text classification"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "China",
+ "sample_unit": "prenatal ultrasound abnormality excerpts (cases)",
+ "sample_size": 504,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": true,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [
+  "Chinese",
+  "English",
+  "en",
+  "zh"
+ ],
+ "technology": [
+  "generative_llm"
+ ],
+ "models_evaluated": [
+  "BAAI/bge-m3",
+  "DeepSeek-V4-Flash",
+  "Qwen3-14B",
+  "Qwen3.5-9B",
+  "Qwen3.6-35B-A3B"
+ ],
+ "links": [
+  {
+   "rec_id": "R107",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "LLM performance versus nearest-neighbor baseline on same data",
+   "effect": "Nearest-neighbor joint F1 0.714 internal and 0.541 external versus best LLM 0.957 and 0.981.",
+   "quote": "The nearest-neighbor baseline remained inadequate compared with the strong fast-mode LLM configurations, indicating that copying similar-case labels alone was insufficient.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R482",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Joint F1 with retrieval-augmented generation versus zero-shot prompting",
+   "effect": "Similarity-based RAG improved internal joint F1 for Qwen3.5-9B (0.899 to 0.939, adj P=.002) but external gains were not significant; not superior to random-case RAG.",
+   "quote": "Similarity-based RAG was not statistically superior to random-case RAG in either cohort.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R091",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Joint F1 on internal cross-validation versus external hospital holdout validation",
+   "effect": "Internal best joint F1 0.957; external best 0.981; Qwen3.5-9B zero-shot 0.899 internal vs 0.923 external. Nearest-neighbor fell from 0.714 to 0.541 externally, showing site dependence.",
+   "quote": "External validation showed broadly consistent results ( Table 2 ).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R093",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Inter-annotator agreement with independent annotators and senior adjudication",
+   "effect": "Preadjudication joint-set agreement 437/504 (86.7%); category \u03ba 0.934; 4-state \u03ba 0.907; disagreements adjudicated by senior physician.",
+   "quote": "Category-assignment \u03ba was 0.934 (95% CI 0.914\u20100.953), and 4-state \u03ba was 0.907 (95% CI 0.885\u20100.928).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R091",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Identical retrieved excerpts in validation",
+   "effect": "Identical excerpt retrieval occurred in 94/254 (37.0%) internal cases; excluding them, Qwen3.5-9B fast similarity-RAG joint F1 was 0.912.",
+   "quote": "Similarity-based RAG retrieved an identical excerpt from the eligible knowledge base for 94 of 254 (37.0%) internal cases.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R093",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Physician annotation agreement",
+   "effect": "Preadjudication agreement: category set 464/504 (92.1%), category-certainty set 437/504 (86.7%); \u03ba 0.934 and 0.907.",
+   "quote": "Before adjudication, the 2 physicians agreed on the complete category set in 464 out of 504 (92.1%) cases and the complete category-certainty set in 437 out of 504 (86.7%) cases.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R094",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Metric choice: micro versus macro F1",
+   "effect": "Qwen3.5-9B fast random-case RAG raised joint F1 to 0.932 from 0.899, but macrocategory F1 fell to 0.894 from 0.948.",
+   "quote": "Thus, improvements in the microaveraged joint F 1 -score did not necessarily imply improvement in equally weighted category performance.",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R131",
+   "relation": "documents_hazard",
+   "finding": "hazard_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "Cross-institutional generalizability",
+   "effect": "Nearest-neighbor joint F1 was 0.714 internal versus 0.541 external; best external LLM configurations remained high at 0.968, 0.965, and 0.981.",
+   "quote": "The poor performance of nearest-neighbor retrieval in the external cohort confirmed that semantic similarity alone could not accommodate institutional differences in category composition and reporting style.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R490",
+   "relation": "documents_hazard",
+   "vendors": [
+    "claude"
+   ]
+  },
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Comparing extended reasoning (thinking mode) versus standard inference (fast mode) for clinical text classification",
+  "Comparing fast versus thinking inference modes for structured JSON classification",
+  "Comparing fast versus thinking inference modes for structured output validity and accuracy",
+  "Using fixed English prompts with Chinese clinical excerpts without task-specific fine-tuning",
+  "Using locally deployable open-weight models without fine-tuning for privacy-preserving report structuring"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43233368",
+ "screen": {
+  "id": "pmid:43233368",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "generative_llm"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "retrieval-augmented generation grounding",
+  "user": "none",
+  "reason": "The study directly evaluates the incremental benefit of adding retrieval-augmented generation (similarity-based and random RAG) to open-weight LLMs versus zero-shot prompting on internal and external clinical ultrasound datasets, assessing format failure guardrails and accuracy.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "retrieval-augmented generation (RAG)"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43233368",
+   "empirical": 0.97,
+   "tests_practice": 0.8,
+   "real_deployment": 0.06
+  }
+ },
+ "oa_retried": false
+}

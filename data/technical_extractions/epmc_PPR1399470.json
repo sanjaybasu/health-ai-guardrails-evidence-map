@@ -1,0 +1,56 @@
+{
+ "id": "epmc:PPR1399470",
+ "families": [
+  "model_choice_adaptation",
+  "uncertainty_deferral",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T035",
+   "comparator_used": "Baseline model without the combined CNN and transformer ensemble (single-backbone baseline, as implied by the reported pooled kappa of 0.567)",
+   "finding": "favours_control",
+   "outcome": "Agreement with reference labels (pooled quadratic weighted kappa) and critical under-triage of dense breasts as non-dense",
+   "effect": "Pooled QWK 0.611 versus 0.567; critical under-triage reduced from 5.1% to 4.1% of patients with dense breasts",
+   "tradeoff": "",
+   "quote": "Combining convolutional and transformer backbones trained with an ordinal objective improved agreement with reference labels (pooled quadratic weighted kappa 0.611 versus 0.567) and reduced critical under-triage from 5.1% to 4.1% of patients with dense breasts.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T047",
+   "comparator_used": "Cost-weighted conformal score",
+   "finding": "favours_control",
+   "outcome": "Flagging dense images classified as non-dense, i.e. critical under-triage cases",
+   "effect": "standard-score recalibrated sets flagged 72\u201392% of dense images classified as non-dense versus at most 49.5% with a cost-weighted score",
+   "tradeoff": "Recalibration required 200 labelled local patients; source-cohort calibration lost nominal 90% coverage at some new sites, including 60% for dense images at one site.",
+   "quote": "With a standard score, 1 recalibrated sets flagged 72\u201392% of dense images classified as non-dense, versus at most 49.5% with a cost-weighted score.",
+   "finding_agreement": 0.67,
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "control_id": "T079",
+   "comparator_used": "No adaptation (model applied to the new site as-is)",
+   "finding": "no_clear_difference",
+   "outcome": "Change in predictions at the new site from label-free test-time adaptation",
+   "effect": "Changed fewer than 0.1% of predictions",
+   "tradeoff": "",
+   "quote": "Label-free test-time adaptation changed fewer than 0.1% of predictions.",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  }
+ ],
+ "setting": "offline_or_simulated",
+ "design_hint": "local validation and conformal prediction recalibration"
+}
