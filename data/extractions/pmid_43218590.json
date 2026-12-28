@@ -1,0 +1,305 @@
+{
+ "route": "fast_panel",
+ "fulltext": true,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "imaging_diagnostic"
+   ],
+   "country": "Germany",
+   "sample_size": 7448,
+   "sample_unit": "echocardiogram video loops (from 2765 individuals)",
+   "models_evaluated": [
+    "VideoMAE vision transformer (Kinetics-400 pretrained, fine-tuned)",
+    "Zhang et al. automated LVEF pipeline"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R509",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Prognostic value of automated LVEF from suitable versus unsuitable echo images (input quality gating)",
+     "effect": "Automated LVEF predicted HF worsening from suitable videos (HR 1.96 [1.69;2.33], p<0.001) but not unsuitable (HR 1.20 [0.87;1.69], p=0.26); interaction p<0.001 for DL-assessed suitability.",
+     "quote": "However, automatic LVEF measures were only predictive of HF worsening when obtained from suitable videos (HR: 1.96[1.69;2.33], p < 0.001), as opposed to unsuitable videos (HR: 1.20[0.87;1.69], p = 0.26)."
+    },
+    {
+     "rec_id": "R478",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Effect of image-quality screening of inputs on validity of AI LVEF output",
+     "effect": "Restricting to DL-judged suitable images preserved prognostic performance; unsuitable-image LVEF failed to stratify risk and deviated from expert values (p<0.0001).",
+     "quote": "The reduced agreement and prognostic performance of automated LVEF when derived from unsuitable images underscores the importance of identifying and flagging such inputs before downstream automated quantification."
+    },
+    {
+     "rec_id": "R096",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Automated LVEF performance under degraded real-world image variation",
+     "effect": "Automated LVEF from unacceptable images showed greater deviation from expert reference (p<0.0001) and attenuated prognostic association (HR 1.20, CI includes 1).",
+     "quote": "LVEF derived from video loops graded as unacceptable by the DL network showed greater deviation from the database-derived manual expert reference assessment, with linear regression demonstrating significant misrepresentation of expert values ( p < 0.0001), a pattern not observed in acceptable video suitability (Fig. 3A )."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Inter-rater agreement of expert suitability labels used as reference standard",
+     "effect": "Agreement between the two expert cardiologists was low (K=0.16); agreement with cardiologist in training was fair (K 0.22-0.42); training labels came from a single annotator.",
+     "quote": "Agreement between the expert cardiologists and the cardiologist in training also remained fair ( K expert1 = 0.28, p < 0.0001, K expert2 = 0.42, p < 0.0001), while agreement between the two expert cardiologists was low ( K = 0.16, p < 0.0001)."
+    }
+   ],
+   "unlisted_practices": [
+    "Using an AI image-suitability classifier as an automated quality-control gate before downstream AI quantification"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "any_ai",
+    "imaging_diagnostic"
+   ],
+   "country": "Germany",
+   "sample_size": 7448,
+   "sample_unit": "echocardiogram video loops",
+   "models_evaluated": [
+    "VideoMAE vision transformer",
+    "Zhang et al. automated LVEF pipeline"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R478",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Input-quality check identification of compromised images",
+     "effect": "K = 0.61; suitable HR 1.96 [1.69\u20132.27], p < 0.0001; unsuitable HR 1.20 [0.87\u20131.69], p = 0.26.",
+     "quote": "Automated assessment of image suitability using a vision transformer network effectively identified images that compromise downstream analysis and yielded prognostic performance comparable to expert-based grading."
+    },
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "LVEF deviation from expert reference by suitability",
+     "effect": "Unacceptable loops had significant misrepresentation of expert LVEF, p < 0.0001; not observed in acceptable video suitability.",
+     "quote": "LVEF derived from video loops graded as unacceptable by the DL network showed greater deviation from the database-derived manual expert reference assessment, with linear regression demonstrating significant misrepresentation of expert values ( p < 0.0001), a pattern not observed in acceptable video suitability (Fig. 3A )."
+    },
+    {
+     "rec_id": "R093",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Inter-rater reliability of suitability reference labels",
+     "effect": "Expert-expert agreement low: K = 0.16, p < 0.0001; expert-trainee K expert1 = 0.28 and K expert2 = 0.42.",
+     "quote": "Agreement between the expert cardiologists and the cardiologist in training also remained fair ( K expert1 = 0.28, p < 0.0001, K expert2 = 0.42, p < 0.0001), while agreement between the two expert cardiologists was low ( K = 0.16, p < 0.0001)."
+    }
+   ],
+   "unlisted_practices": []
+  },
+  "gemini": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "imaging_diagnostic",
+    "predictive_risk"
+   ],
+   "country": "Germany",
+   "sample_size": 1175,
+   "sample_unit": "individuals",
+   "models_evaluated": [
+    "VideoMAE",
+    "Zhang et al. deep learning pipeline"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R478",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Predictive performance of automated LVEF for heart failure worsening by video suitability",
+     "effect": "Automatic LVEF predicted HF worsening for suitable videos (HR: 1.96 [1.69; 2.33], p < 0.001) but not unsuitable videos (HR: 1.20 [0.87; 1.69], p = 0.26).",
+     "quote": "However, automatic LVEF measures were only predictive of HF worsening when obtained from suitable videos (HR: 1.96[1.69;2.33], p\u2009<\u20090.001), as opposed to unsuitable videos (HR: 1.20[0.87;1.69], p\u2009=\u20090.26)."
+    }
+   ],
+   "unlisted_practices": []
+  }
+ },
+ "design": "retrospective_replay_with_raters",
+ "setting": "offline_or_simulated",
+ "user": "clinician_or_staff",
+ "country": "Germany",
+ "sample_unit": "echocardiogram video loops (from 2765 individuals)",
+ "sample_size": 7448,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [],
+ "technology": [
+  "imaging_diagnostic"
+ ],
+ "models_evaluated": [
+  "VideoMAE",
+  "VideoMAE vision transformer",
+  "VideoMAE vision transformer (Kinetics-400 pretrained, fine-tuned)",
+  "Zhang et al. automated LVEF pipeline",
+  "Zhang et al. deep learning pipeline"
+ ],
+ "links": [
+  {
+   "rec_id": "R478",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Effect of image-quality screening of inputs on validity of AI LVEF output",
+   "effect": "Restricting to DL-judged suitable images preserved prognostic performance; unsuitable-image LVEF failed to stratify risk and deviated from expert values (p<0.0001).",
+   "quote": "The reduced agreement and prognostic performance of automated LVEF when derived from unsuitable images underscores the importance of identifying and flagging such inputs before downstream automated quantification.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R093",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Inter-rater agreement of expert suitability labels used as reference standard",
+   "effect": "Agreement between the two expert cardiologists was low (K=0.16); agreement with cardiologist in training was fair (K 0.22-0.42); training labels came from a single annotator.",
+   "quote": "Agreement between the expert cardiologists and the cardiologist in training also remained fair ( K expert1 = 0.28, p < 0.0001, K expert2 = 0.42, p < 0.0001), while agreement between the two expert cardiologists was low ( K = 0.16, p < 0.0001).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R509",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Prognostic value of automated LVEF from suitable versus unsuitable echo images (input quality gating)",
+   "effect": "Automated LVEF predicted HF worsening from suitable videos (HR 1.96 [1.69;2.33], p<0.001) but not unsuitable (HR 1.20 [0.87;1.69], p=0.26); interaction p<0.001 for DL-assessed suitability.",
+   "quote": "However, automatic LVEF measures were only predictive of HF worsening when obtained from suitable videos (HR: 1.96[1.69;2.33], p < 0.001), as opposed to unsuitable videos (HR: 1.20[0.87;1.69], p = 0.26).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R096",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Automated LVEF performance under degraded real-world image variation",
+   "effect": "Automated LVEF from unacceptable images showed greater deviation from expert reference (p<0.0001) and attenuated prognostic association (HR 1.20, CI includes 1).",
+   "quote": "LVEF derived from video loops graded as unacceptable by the DL network showed greater deviation from the database-derived manual expert reference assessment, with linear regression demonstrating significant misrepresentation of expert values ( p < 0.0001), a pattern not observed in acceptable video suitability (Fig. 3A ).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 1.0,
+  "user": 1.0,
+  "country": 1.0,
+  "sample_unit": 0.33,
+  "sample_size": 0.67,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Using an AI image-suitability classifier as an automated quality-control gate before downstream AI quantification"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "pmid:43218590",
+ "screen": {
+  "id": "pmid:43218590",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "imaging_diagnostic"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "automated image suitability quality-control gating",
+  "user": "none",
+  "reason": "Evaluates whether an automated image suitability quality-control step filters out poor echocardiograms to ensure reliable prognostic performance of downstream AI-derived measures.",
+  "primary": {
+   "category": "empirical_ai_health",
+   "setting": "offline_or_simulated",
+   "tests_practice": true,
+   "practice": "automated input quality control / suitability filtering"
+  },
+  "arbitrated": true,
+  "arbiter": "claude-sonnet-5-5",
+  "jev": {
+   "id": "pmid:43218590",
+   "empirical": 0.96,
+   "tests_practice": 0.71,
+   "real_deployment": 0.1
+  }
+ },
+ "oa_retried": false
+}

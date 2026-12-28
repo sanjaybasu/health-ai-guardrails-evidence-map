@@ -1,0 +1,52 @@
+{
+ "id": "arxiv:2612.35713",
+ "families": [
+  "agent_tool_design",
+  "grounding_retrieval",
+  "model_choice_adaptation",
+  "verification_ensembles"
+ ],
+ "links": [
+  {
+   "control_id": "T026",
+   "comparator_used": "Rules arm (harness policy layer without live retrieval, routing, review or citation validation), nested within a standalone base model arm",
+   "finding": "favours_control",
+   "outcome": "Pooled length-adjusted HealthBench Professional score (525 cases, four models); the retrieval effect is bundled with routing, review and citation validation in the Pipeline arm",
+   "effect": "Pipeline 60.7% vs Rules 57.6% (+3.0 pp, p = 0.0127); +15.7 pp cumulative over base model alone (45.0%); largest incremental lift in medical research (+9.8 pp over Rules); Pipeline minus Rules attenuated to +1.6 pp (p = 0.3205) on untouched subsets",
+   "tradeoff": "Median latency 30.1-54.7 s; benchmark-only evidence, prospective clinician-adjudicated validation still needed",
+   "quote": "Cumulative gains persisted on untouched cases ($n = 205$; $+13.8$ pp, $p < 0.0001$) and under GPT-5.4 ($+14.5$ pp; $\u03ba= 0.86$), while Pipeline minus Rules attenuated on untouched subsets ($+1.6$ pp, $p = 0.3205$).",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  },
+  {
+   "control_id": "T175",
+   "comparator_used": "Rules arm (policy layer only, no adaptive routing), nested within a standalone base model arm",
+   "finding": "favours_control",
+   "outcome": "Pooled length-adjusted HealthBench Professional score; the routing effect is bundled with retrieval, review and citation validation in the Pipeline arm",
+   "effect": "Pipeline 60.7% vs Rules 57.6% (+3.0 pp, p = 0.0127); +9.8 pp over Rules in medical research; attenuated to +1.6 pp (p = 0.3205) on untouched subsets",
+   "tradeoff": "Median latency 30.1-54.7 s; the effect of routing is not isolated from other Pipeline components",
+   "quote": "Moreover, Rules dominated clinical writing ($+27.7$ pp) and red-teaming ($+24.2$ pp), whereas Pipeline drove the largest incremental lift in medical research ($+9.8$ pp over Rules).",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  },
+  {
+   "control_id": "T022",
+   "comparator_used": "Standalone base model and Rules arms without citation validation and live retrieval",
+   "finding": "favours_control",
+   "outcome": "Proportion of responses with inline citations, and empty outputs",
+   "effect": "Pipeline lifted inline citations to 79.2%-81.5% and cut empty outputs by 82%",
+   "tradeoff": "Median latency 30.1-54.7 s; citation validation is bundled with retrieval, routing and review",
+   "quote": "Operationally, Pipeline lifted inline citations to 79.2%-81.5% and cut empty outputs by 82% (median latency 30.1-54.7 s).",
+   "finding_agreement": 1.0,
+   "linked_by": [
+    "claude"
+   ]
+  }
+ ],
+ "setting": "benchmark_only",
+ "design_hint": "agentic harness with policy layer, retrieval, structured review, and citation validation"
+}

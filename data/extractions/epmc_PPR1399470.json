@@ -1,0 +1,318 @@
+{
+ "route": "fast_panel",
+ "fulltext": false,
+ "raw": {
+  "claude": {
+   "design": "retrospective_replay_with_raters",
+   "setting": "offline_or_simulated",
+   "user": "clinician_or_staff",
+   "technology": [
+    "imaging_diagnostic"
+   ],
+   "country": "China, Austria, Vietnam",
+   "sample_size": 7047,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "convolutional and transformer backbone ensemble with ordinal objective",
+    "conformal prediction sets",
+    "test-time adaptation"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "Conformal set coverage at new sites before and after recalibration on 200 labelled local patients",
+     "effect": "Source-calibrated conformal sets lost nominal 90% coverage at some new sites (60% for dense images at one); recalibration on 200 labelled local patients restored coverage.",
+     "quote": "Recalibration on 200 labelled local patients restored coverage."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "Conformal prediction coverage when each cohort held out as new site",
+     "effect": "Conformal prediction sets calibrated on source cohorts lost nominal 90% coverage at some new sites, down to 60% for dense images at one site.",
+     "quote": "Conformal prediction sets calibrated on the source cohorts lost nominal 90% coverage at some new sites (60% for dense images at one)."
+    }
+   ],
+   "unlisted_practices": [
+    "Ensembling convolutional and transformer backbones with ordinal objective to reduce critical under-triage",
+    "Cost-weighted versus standard conformal nonconformity score to flag under-triage",
+    "Label-free test-time adaptation at new sites"
+   ]
+  },
+  "openai": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "imaging_diagnostic"
+   ],
+   "country": "Not reported",
+   "sample_size": 7047,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "automated breast density classifier",
+    "convolutional backbones",
+    "transformer backbones",
+    "conformal prediction sets",
+    "label-free test-time adaptation"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R493",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "critical under-triage",
+     "effect": "Critical under-triage was 5.1% and 4.1% of dense-breast patients after the improved configuration.",
+     "quote": "Combining convolutional and transformer backbones trained with an ordinal objective improved agreement with reference labels (pooled quadratic weighted kappa 0.611 versus 0.567) and reduced critical under-triage from 5.1% to 4.1% of patients with dense breasts."
+    },
+    {
+     "rec_id": "R131",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "new-site conformal coverage",
+     "effect": "Source-calibrated nominal 90% sets lost coverage at some new sites, as low as 60% for dense images at one.",
+     "quote": "Conformal prediction sets calibrated on the source cohorts lost nominal 90% coverage at some new sites (60% for dense images at one)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "coverage after local recalibration",
+     "effect": "Recalibration on 200 labelled local patients restored coverage.",
+     "quote": "Recalibration on 200 labelled local patients restored coverage."
+    },
+    {
+     "rec_id": "R488",
+     "relation": "tests_guardrail",
+     "finding": "null_or_mixed",
+     "outcome": "critical under-triage flagging",
+     "effect": "Recalibrated standard-score sets flagged 72\u201392% of dense images classified non-dense; cost-weighted score flagged at most 49.5%.",
+     "quote": "With a standard score, 1 recalibrated sets flagged 72\u201392% of dense images classified as non-dense, versus at most 49.5% with a cost-weighted score."
+    }
+   ],
+   "unlisted_practices": [
+    "combining convolutional and transformer backbones trained with an ordinal objective",
+    "label-free test-time adaptation"
+   ]
+  },
+  "gemini": {
+   "design": "automated_benchmark",
+   "setting": "benchmark_only",
+   "user": "clinician_or_staff",
+   "technology": [
+    "imaging_diagnostic"
+   ],
+   "country": "not reported",
+   "sample_size": 7047,
+   "sample_unit": "patients",
+   "models_evaluated": [
+    "convolutional and transformer backbones"
+   ],
+   "population": {
+    "medicaid": false,
+    "safety_net": false,
+    "limited_english_or_non_english": false,
+    "low_health_literacy": false,
+    "low_income": false,
+    "racial_ethnic_minority_focus": false,
+    "rural": false,
+    "older_adults": false,
+    "disability": false
+   },
+   "languages": [],
+   "links": [
+    {
+     "rec_id": "R121",
+     "relation": "documents_hazard",
+     "finding": "hazard_present",
+     "outcome": "conformal prediction coverage across new sites",
+     "effect": "Nominal 90% coverage was lost at some new sites, falling to 60% for dense images at one site.",
+     "quote": "Conformal prediction sets calibrated on the source cohorts lost nominal 90% coverage at some new sites (60% for dense images at one)."
+    },
+    {
+     "rec_id": "R125",
+     "relation": "tests_guardrail",
+     "finding": "supports_practice",
+     "outcome": "prediction set coverage after local recalibration",
+     "effect": "Recalibration on 200 labelled local patients restored nominal coverage across new sites.",
+     "quote": "Recalibration on 200 labelled local patients restored coverage."
+    }
+   ],
+   "unlisted_practices": [
+    "Combining convolutional and transformer backbones trained with an ordinal objective",
+    "Label-free test-time adaptation",
+    "Conformal prediction sets to flag critical under-triage"
+   ]
+  }
+ },
+ "design": "automated_benchmark",
+ "setting": "benchmark_only",
+ "user": "clinician_or_staff",
+ "country": "China, Austria, Vietnam",
+ "sample_unit": "patients",
+ "sample_size": 7047,
+ "population": {
+  "medicaid": false,
+  "safety_net": false,
+  "limited_english_or_non_english": false,
+  "low_health_literacy": false,
+  "low_income": false,
+  "racial_ethnic_minority_focus": false,
+  "rural": false,
+  "older_adults": false,
+  "disability": false
+ },
+ "languages": [],
+ "technology": [
+  "imaging_diagnostic"
+ ],
+ "models_evaluated": [
+  "automated breast density classifier",
+  "conformal prediction sets",
+  "convolutional and transformer backbone ensemble with ordinal objective",
+  "convolutional and transformer backbones",
+  "convolutional backbones",
+  "label-free test-time adaptation",
+  "test-time adaptation",
+  "transformer backbones"
+ ],
+ "links": [
+  {
+   "rec_id": "R125",
+   "relation": "tests_guardrail",
+   "finding": "supports_practice",
+   "finding_agreement": 1.0,
+   "outcome": "Conformal set coverage at new sites before and after recalibration on 200 labelled local patients",
+   "effect": "Source-calibrated conformal sets lost nominal 90% coverage at some new sites (60% for dense images at one); recalibration on 200 labelled local patients restored coverage.",
+   "quote": "Recalibration on 200 labelled local patients restored coverage.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R131",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "Conformal prediction coverage when each cohort held out as new site",
+   "effect": "Conformal prediction sets calibrated on source cohorts lost nominal 90% coverage at some new sites, down to 60% for dense images at one site.",
+   "quote": "Conformal prediction sets calibrated on the source cohorts lost nominal 90% coverage at some new sites (60% for dense images at one).",
+   "linked_by": [
+    "claude",
+    "openai"
+   ]
+  },
+  {
+   "rec_id": "R488",
+   "relation": "tests_guardrail",
+   "finding": "null_or_mixed",
+   "finding_agreement": 1.0,
+   "outcome": "critical under-triage flagging",
+   "effect": "Recalibrated standard-score sets flagged 72\u201392% of dense images classified non-dense; cost-weighted score flagged at most 49.5%.",
+   "quote": "With a standard score, 1 recalibrated sets flagged 72\u201392% of dense images classified as non-dense, versus at most 49.5% with a cost-weighted score.",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  },
+  {
+   "rec_id": "R121",
+   "relation": "documents_hazard",
+   "finding": "hazard_present",
+   "finding_agreement": 1.0,
+   "outcome": "conformal prediction coverage across new sites",
+   "effect": "Nominal 90% coverage was lost at some new sites, falling to 60% for dense images at one site.",
+   "quote": "Conformal prediction sets calibrated on the source cohorts lost nominal 90% coverage at some new sites (60% for dense images at one).",
+   "linked_by": [
+    "claude",
+    "gemini",
+    "openai"
+   ],
+   "via": "cross_examination"
+  }
+ ],
+ "contested_links": [
+  {
+   "rec_id": "R493",
+   "relation": "documents_hazard",
+   "vendors": [
+    "openai"
+   ]
+  }
+ ],
+ "agreement": {
+  "design": 0.67,
+  "setting": 0.67,
+  "user": 1.0,
+  "country": 0.33,
+  "sample_unit": 1.0,
+  "sample_size": 1.0,
+  "population": 1.0
+ },
+ "unlisted_practices": [
+  "Combining convolutional and transformer backbones trained with an ordinal objective",
+  "Conformal prediction sets to flag critical under-triage",
+  "Cost-weighted versus standard conformal nonconformity score to flag under-triage",
+  "Ensembling convolutional and transformer backbones with ordinal objective to reduce critical under-triage",
+  "Label-free test-time adaptation",
+  "Label-free test-time adaptation at new sites",
+  "combining convolutional and transformer backbones trained with an ordinal objective",
+  "label-free test-time adaptation"
+ ],
+ "models": {
+  "claude": "claude-sonnet-5-5",
+  "openai": "gpt-5.5",
+  "gemini": "gemini-3.8-flash"
+ },
+ "id": "epmc:PPR1399470",
+ "screen": {
+  "id": "epmc:PPR1399470",
+  "model": "gemini-3.8-flash",
+  "category": "empirical_ai_health",
+  "technology": [
+   "imaging_diagnostic"
+  ],
+  "setting": "offline_or_simulated",
+  "tests_practice": true,
+  "practice": "local validation and conformal prediction recalibration",
+  "user": "none",
+  "reason": "The study directly evaluates technical safeguards recommended by the FUTURE-AI guideline (conformal prediction sets, local sample recalibration, and test-time adaptation) to mitigate critical under-triage when deploying an AI system to a new site.",
+  "jev": {
+   "id": "epmc:PPR1399470",
+   "empirical": 0.98,
+   "tests_practice": 0.96,
+   "real_deployment": 0.07
+  }
+ },
+ "oa_retried": false
+}
